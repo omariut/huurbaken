@@ -71,6 +71,13 @@ test.describe("public pages", () => {
     await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute("href", /\/nl\/faq$/);
   });
 
+  test("health endpoint reports the database is reachable", async ({ request }) => {
+    const res = await request.get("/api/health");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["cache-control"]).toContain("no-store");
+    expect(await res.json()).toEqual({ ok: true }); // no data leaks, just a flag
+  });
+
   test("sitemap lists both languages and robots keeps crawlers out of admin", async ({ request }) => {
     const sitemap = await (await request.get("/sitemap.xml")).text();
     expect(sitemap).toContain("/nl/how-it-works");
