@@ -118,3 +118,21 @@ export async function getMapLeads() {
   if (error) throw new Error(error.message);
   return data;
 }
+
+/**
+ * Signed, expiring URLs for a lead's photos. The bucket is private; the
+ * storage policy lets only admins create these (user client, RLS applies).
+ */
+export async function getLeadPhotoUrls(leadId: string) {
+  const supabase = await createClient();
+  const { data: rows } = await supabase
+    .from("lead_photos")
+    .select("storage_path")
+    .eq("lead_id", leadId)
+    .order("created_at");
+  if (!rows?.length) return [];
+  const { data } = await supabase.storage
+    .from("lead-photos")
+    .createSignedUrls(rows.map((r) => r.storage_path), 3600);
+  return (data ?? []).filter((d) => d.signedUrl).map((d) => d.signedUrl as string);
+}

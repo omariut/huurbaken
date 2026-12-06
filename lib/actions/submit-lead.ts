@@ -5,6 +5,7 @@ import { after } from "next/server";
 import { getPathname } from "@/i18n/navigation";
 import { sendLeadEmails } from "@/lib/email/lead-emails";
 import { approximateCoordinates } from "@/lib/geo";
+import { PHOTO_BUCKET } from "@/lib/lead-photos";
 import { allowLeadSubmission } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
@@ -21,6 +22,24 @@ export type SubmitLeadError = {
 
 // Humans need more than a few seconds for four steps; bots post instantly.
 const MIN_FILL_MS = 4000;
+
+/**
+ * Moves uploaded photos from pending/ into the lead's own folder and
+ * records them. Moving (rather than trusting the path) proves the file
+ * exists and claims it, so a path can't be attached to two leads.
+ * Failures are logged and skipped: photos are optional.
+ */
+async function attachPhotos(leadId: string, paths: string[]) {
+  const supabase = createAdminClient();
+  const rows: { lead_id: string; storage_path: string }[] = [];
+  for (const from of paths) {
+    const to = `leads/${leadId}/${from.split("/").pop()}`;
+    const { error } = await supabase.storage.from(PHOTO_BUCKET).move(from, to);
+    if (error) console.warn("[lead] photo move failed", from, error.message);
+    else rows.push({ lead_id: leadId, storage_path: to });
+  }
+  if (rows.length) await supabase.from("lead_photos").insert(rows);
+}
 
 /**
  * Validates and stores a lead. On success it redirects to the thank-you
@@ -79,6 +98,8 @@ export async function submitLead(values: unknown, meta: unknown): Promise<Submit
     console.error("[lead] insert failed", error.message);
     return { ok: false, error: "server" };
   }
+
+  if (lead.photos.length) await attachPhotos(inserted.id, lead.photos);
 
   // after() runs once the response (our redirect) has been sent: the owner
   // sees the thank-you page immediately, emails go out in the background.

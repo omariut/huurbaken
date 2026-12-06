@@ -4,15 +4,17 @@ import { headers } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 const WINDOW_MINUTES = 10;
-const MAX_PER_WINDOW = 3;
+// Separate budgets: re-picking photos must not block the actual submission.
+const LIMITS = { lead: 3, photo: 10 } as const;
+type LimitKind = keyof typeof LIMITS;
 
-async function clientIpHash() {
+async function clientIpHash(kind: LimitKind) {
   const h = await headers();
   // Vercel and most proxies put the real client first in x-forwarded-for.
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
   // Store a salted hash, never the raw IP (data minimisation, GDPR).
   return createHash("sha256")
-    .update(`${process.env.RATE_LIMIT_SALT ?? ""}:${ip}`)
+    .update(`${process.env.RATE_LIMIT_SALT ?? ""}:${kind}:${ip}`)
     .digest("hex");
 }
 
@@ -21,9 +23,9 @@ async function clientIpHash() {
  * instances (an in-memory Map would reset per instance). Returns false when
  * the caller is over the limit; otherwise records this attempt.
  */
-export async function allowLeadSubmission(): Promise<boolean> {
+export async function allowLeadSubmission(kind: LimitKind = "lead"): Promise<boolean> {
   const supabase = createAdminClient();
-  const ipHash = await clientIpHash();
+  const ipHash = await clientIpHash(kind);
   const since = new Date(Date.now() - WINDOW_MINUTES * 60_000).toISOString();
 
   const { count, error } = await supabase
@@ -35,7 +37,7 @@ export async function allowLeadSubmission(): Promise<boolean> {
   // If the limiter itself fails, let the lead through: losing a real
   // landlord is worse than an occasional extra spam row.
   if (error) return true;
-  if ((count ?? 0) >= MAX_PER_WINDOW) return false;
+  if ((count ?? 0) >= LIMITS[kind]) return false;
 
   await supabase.from("lead_rate_limits").insert({ ip_hash: ipHash });
   // Opportunistic cleanup keeps the table tiny.

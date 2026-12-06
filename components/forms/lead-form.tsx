@@ -23,6 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ChoiceGroup } from "./choice-group";
 import { FormField } from "./form-field";
+import { PhotoUpload } from "./photo-upload";
 
 type LeadFormProps = {
   /** Prefill from the hero (?postcode=…&type=…). */
@@ -68,6 +69,7 @@ export function LeadForm({ initialValues, initialStep }: LeadFormProps) {
     getValues,
     setError,
     setFocus,
+    setValue,
     formState: { errors },
   } = useForm<LeadFormInput, unknown, LeadData>({
     resolver: zodResolver(leadSchema),
@@ -174,6 +176,7 @@ export function LeadForm({ initialValues, initialStep }: LeadFormProps) {
     return key ? t(`errors.${key}` as "errors.required") : undefined;
   };
   const country = useWatch({ control, name: "country" });
+  const photos = useWatch({ control, name: "photos" });
   const stepId = leadSteps[step].id;
 
   return (
@@ -295,6 +298,11 @@ export function LeadForm({ initialValues, initialStep }: LeadFormProps) {
         <FormField id={fid("message")} label={t("fields.message")} hint={t("fields.messageHint")} error={err("message")}>
           {(aria) => <Textarea {...aria} {...register("message")} rows={5} className="text-base" />}
         </FormField>
+        <PhotoUpload
+          value={photos ?? []}
+          onChange={(paths) => setValue("photos", paths, { shouldDirty: true, shouldValidate: true })}
+          error={errors.photos ? t(`errors.${errors.photos.message ?? "invalidPhoto"}` as "errors.required") : undefined}
+        />
       </div>
 
       <div hidden={step !== 3} className="space-y-6">

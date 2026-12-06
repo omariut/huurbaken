@@ -403,7 +403,9 @@
       "invalidPhone": "Vul een geldig telefoonnummer in.",
       "invalidPostcodeNL": "Vul een Nederlandse postcode in, zoals 1012 AB.",
       "invalidPostcodeDE": "Vul een Duitse postcode van vijf cijfers in, zoals 10115.",
-      "consentRequired": "Uw toestemming is nodig om contact met u op te nemen."
+      "consentRequired": "Uw toestemming is nodig om contact met u op te nemen.",
+      "invalidPhoto": "Een van de foto's is ongeldig. Verwijder hem en probeer opnieuw.",
+      "tooManyPhotos": "U kunt maximaal 5 foto's toevoegen."
     },
     "serverErrors": {
       "validation": "Sommige gegevens kloppen nog niet. Controleer de gemarkeerde velden.",
@@ -418,6 +420,22 @@
       "p3": "Binnen 2 werkdagen persoonlijk contact",
       "p4": "Volledig vrijblijvend",
       "privacy": "Wij delen uw gegevens nooit met derden voor marketing."
+    },
+    "photos": {
+      "label": "Foto's van het pand (optioneel)",
+      "hint": "Maximaal 5 foto's, elk tot 5 MB (JPG, PNG, WebP of HEIC). Foto's helpen ons sneller een goed bod te doen.",
+      "add": "Foto's kiezen",
+      "uploading": "Foto's uploaden…",
+      "remove": "Foto {n} verwijderen",
+      "uploaded": "{count, plural, one {# foto toegevoegd} other {# foto's toegevoegd}}",
+      "photo": "Foto {n}",
+      "errors": {
+        "tooMany": "U kunt maximaal 5 foto's toevoegen.",
+        "tooLarge": "{name} is groter dan 5 MB.",
+        "wrongType": "{name} is geen ondersteund afbeeldingsformaat.",
+        "failed": "Uploaden is niet gelukt. Probeer het opnieuw, of ga verder zonder foto's.",
+        "rateLimited": "Te veel uploads in korte tijd. Probeer het over een paar minuten opnieuw."
+      }
     }
   },
   "Admin": {
@@ -536,7 +554,11 @@
       "created": "Aanvraag ontvangen",
       "changed": "{from} → {to}",
       "byYou": "door u",
-      "byTeam": "door het team"
+      "byTeam": "door het team",
+      "photos": "Foto's",
+      "noPhotos": "Geen foto's meegestuurd.",
+      "photoAlt": "Foto {n} van het pand van {name}",
+      "photosExpire": "Links zijn 1 uur geldig."
     },
     "pipeline": {
       "title": "Pijplijn",

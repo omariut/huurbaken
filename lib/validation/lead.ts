@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { countries, propertyTypes, rentalStatuses, timelines } from "@/lib/lead-options";
+import { MAX_PHOTOS, PENDING_PHOTO_PATH } from "@/lib/lead-photos";
 
 // One schema for the browser (react-hook-form) and the server action.
 // Messages are translation keys ("LeadForm.errors.<key>"), not text, so
@@ -37,6 +38,8 @@ export const leadSchema = z
     // Step 3: timeline
     timeline: z.enum(timelines, { error: "invalidOption" }),
     message: optionalText(2000),
+    // Storage paths issued by createPhotoUploadTickets (optional, max 5).
+    photos: z.array(z.string().regex(PENDING_PHOTO_PATH, "invalidPhoto")).max(MAX_PHOTOS, "tooManyPhotos"),
     // Step 4: contact
     ownerName: requiredText(120),
     email: z.string().trim().min(1, "required").max(254, "tooLong").pipe(z.email("invalidEmail")),
@@ -76,7 +79,7 @@ export type LeadField = keyof LeadFormInput;
 export const leadSteps = [
   { id: "property", fields: ["propertyType", "units", "rentalStatus", "monthlyRent"] },
   { id: "location", fields: ["street", "postcode", "city", "country"] },
-  { id: "timeline", fields: ["timeline", "message"] },
+  { id: "timeline", fields: ["timeline", "message", "photos"] },
   { id: "contact", fields: ["ownerName", "email", "phone", "consent"] },
 ] as const satisfies readonly { id: string; fields: readonly LeadField[] }[];
 
@@ -91,6 +94,7 @@ export const emptyLead: LeadFormInput = {
   country: "NL",
   timeline: "" as LeadFormInput["timeline"],
   message: "",
+  photos: [],
   ownerName: "",
   email: "",
   phone: "",

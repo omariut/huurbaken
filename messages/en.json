@@ -403,7 +403,9 @@
       "invalidPhone": "Please enter a valid phone number.",
       "invalidPostcodeNL": "Please enter a Dutch postcode, like 1012 AB.",
       "invalidPostcodeDE": "Please enter a five-digit German postcode, like 10115.",
-      "consentRequired": "We need your consent to contact you."
+      "consentRequired": "We need your consent to contact you.",
+      "invalidPhoto": "One of the photos is invalid. Remove it and try again.",
+      "tooManyPhotos": "You can add up to 5 photos."
     },
     "serverErrors": {
       "validation": "Some details aren't quite right yet. Please check the highlighted fields.",
@@ -418,6 +420,22 @@
       "p3": "Personal contact within 2 working days",
       "p4": "Completely free of obligation",
       "privacy": "We never share your details with third parties for marketing."
+    },
+    "photos": {
+      "label": "Photos of the property (optional)",
+      "hint": "Up to 5 photos, each up to 5 MB (JPG, PNG, WebP or HEIC). Photos help us make a good offer faster.",
+      "add": "Choose photos",
+      "uploading": "Uploading photos…",
+      "remove": "Remove photo {n}",
+      "uploaded": "{count, plural, one {# photo added} other {# photos added}}",
+      "photo": "Photo {n}",
+      "errors": {
+        "tooMany": "You can add up to 5 photos.",
+        "tooLarge": "{name} is larger than 5 MB.",
+        "wrongType": "{name} isn't a supported image format.",
+        "failed": "Upload failed. Please try again, or continue without photos.",
+        "rateLimited": "Too many uploads in a short time. Please try again in a few minutes."
+      }
     }
   },
   "Admin": {
@@ -536,7 +554,11 @@
       "created": "Request received",
       "changed": "{from} → {to}",
       "byYou": "by you",
-      "byTeam": "by the team"
+      "byTeam": "by the team",
+      "photos": "Photos",
+      "noPhotos": "No photos submitted.",
+      "photoAlt": "Photo {n} of {name}'s property",
+      "photosExpire": "Links are valid for 1 hour."
     },
     "pipeline": {
       "title": "Pipeline",

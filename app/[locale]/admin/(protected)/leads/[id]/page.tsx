@@ -3,7 +3,7 @@ import { ArrowLeftIcon, MailIcon, PhoneIcon } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getAdminSession } from "@/lib/auth";
-import { getLeadDetail } from "@/lib/admin/leads";
+import { getLeadDetail, getLeadPhotoUrls } from "@/lib/admin/leads";
 import type { LeadStatus } from "@/lib/lead-options";
 import { NoteForm } from "@/components/admin/note-form";
 import { StatusBadge } from "@/components/admin/status-badge";
@@ -14,7 +14,11 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export default async function LeadDetailPage({ params }: PageProps<"/[locale]/admin/leads/[id]">) {
   const { id } = await params;
   if (!UUID.test(id)) notFound();
-  const [{ lead, notes, events }, session] = await Promise.all([getLeadDetail(id), getAdminSession()]);
+  const [{ lead, notes, events }, session, photoUrls] = await Promise.all([
+    getLeadDetail(id),
+    getAdminSession(),
+    getLeadPhotoUrls(id),
+  ]);
   if (!lead) notFound();
 
   const t = await getTranslations("Admin");
@@ -74,6 +78,32 @@ export default async function LeadDetailPage({ params }: PageProps<"/[locale]/ad
           <section aria-labelledby="message" className="rounded-2xl border border-stone-200 bg-white p-5">
             <h2 id="message" className="text-xl">{t("detail.message")}</h2>
             <p className="mt-3 whitespace-pre-line text-ink">{lead.message || t("detail.noMessage")}</p>
+          </section>
+
+          <section aria-labelledby="photos" className="rounded-2xl border border-stone-200 bg-white p-5">
+            <h2 id="photos" className="text-xl">{t("detail.photos")}</h2>
+            {photoUrls.length === 0 ? (
+              <p className="mt-3 text-sm">{t("detail.noPhotos")}</p>
+            ) : (
+              <>
+                <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {photoUrls.map((url, i) => (
+                    <li key={url}>
+                      <a href={url} target="_blank" rel="noopener" className="block overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                        {/* Signed URLs expire after an hour, so optimizing/caching them via next/image adds nothing. */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={url}
+                          alt={t("detail.photoAlt", { n: i + 1, name: lead.owner_name })}
+                          className="aspect-[4/3] w-full object-cover transition-transform hover:scale-105"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-xs">{t("detail.photosExpire")}</p>
+              </>
+            )}
           </section>
 
           <section aria-labelledby="notes" className="space-y-4 rounded-2xl border border-stone-200 bg-white p-5">
