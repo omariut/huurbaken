@@ -4,6 +4,7 @@ import { locale as rootLocale } from "next/root-params";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { routing } from "@/i18n/routing";
+import { LanguageSwitch } from "@/components/site/language-switch";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -38,7 +39,13 @@ export default async function LocaleLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          {/* Temporary placement until the site header exists. */}
+          <div className="flex justify-end p-4">
+            <LanguageSwitch />
+          </div>
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   );

@@ -1,6 +1,14 @@
 {
   "TestPage": {
-    "title": "Welkom bij Huurbaken"
+    "title": "Welkom bij Huurbaken",
+    "otherPage": "Naar testpagina 2"
+  },
+  "TestPage2": {
+    "title": "Testpagina 2",
+    "back": "Terug naar de startpagina"
+  },
+  "LanguageSwitch": {
+    "label": "Taal kiezen"
   },
   "LocaleNames": {
     "nl": "Nederlands",

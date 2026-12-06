@@ -1,6 +1,14 @@
 {
   "TestPage": {
-    "title": "Welcome to Huurbaken"
+    "title": "Welcome to Huurbaken",
+    "otherPage": "Go to test page 2"
+  },
+  "TestPage2": {
+    "title": "Test page 2",
+    "back": "Back to the home page"
+  },
+  "LanguageSwitch": {
+    "label": "Choose language"
   },
   "LocaleNames": {
     "nl": "Nederlands",
