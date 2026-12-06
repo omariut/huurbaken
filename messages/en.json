@@ -1,9 +1,21 @@
 {
   "Metadata": {
-    "styleguideTitle": "Style guide"
-  },
-  "TestPage": {
-    "title": "Welcome to Huurbaken"
+    "styleguideTitle": "Style guide",
+    "siteDescription": "Huurbaken buys rented homes and buildings directly from owners in the Netherlands and Germany. Your tenants stay, you get a clear offer.",
+    "homeTitle": "Sell your rented property with peace of mind",
+    "howItWorksTitle": "How it works",
+    "howItWorksDescription": "From request to notary: how selling your rented property to Huurbaken works, step by step.",
+    "whatWeBuyTitle": "What we buy",
+    "whatWeBuyDescription": "Single-family homes, apartments, multi-family and mixed-use buildings and portfolios, rented and in any condition.",
+    "aboutTitle": "About us",
+    "aboutDescription": "Huurbaken is a guiding light for landlords who want to sell: calm, open and respectful of tenants.",
+    "faqTitle": "Frequently asked questions",
+    "faqDescription": "Answers to questions about tenants, costs, speed and how we work.",
+    "privacyTitle": "Privacy statement",
+    "privacyDescription": "How Huurbaken handles your personal data.",
+    "imprintTitle": "Imprint",
+    "imprintDescription": "Legal company details of Huurbaken.",
+    "thankYouTitle": "Thank you for your request"
   },
   "Header": {
     "skipToContent": "Skip to content",
@@ -60,5 +72,266 @@
   "LocaleNames": {
     "nl": "Nederlands",
     "en": "English"
+  },
+  "PropertyType": {
+    "single_family": "Single-family home",
+    "apartment": "Apartment",
+    "multi_family": "Multi-family building",
+    "mixed_use": "Mixed-use building",
+    "portfolio": "Portfolio (several properties)"
+  },
+  "PropertyTypeInfo": {
+    "single_family": "Rented terraced, semi-detached and detached houses.",
+    "apartment": "Individual apartments, including those within an owners' association.",
+    "multi_family": "Buildings with several rental units under one roof.",
+    "mixed_use": "Buildings with homes above and a shop or practice below.",
+    "portfolio": "Several properties you want to sell in one go."
+  },
+  "Home": {
+    "hero": {
+      "eyebrow": "For landlords in the Netherlands and Germany",
+      "title": "Sell your rented property with peace of mind",
+      "subline": "We buy rented homes and buildings directly from their owners. Your tenants stay, you receive a no-obligation offer, and you set the pace.",
+      "formTitle": "Start with two details",
+      "postcodeLabel": "Property postcode",
+      "postcodePlaceholder": "e.g. 10115",
+      "typeLabel": "Property type",
+      "typePlaceholder": "Choose a type",
+      "submit": "Continue to your offer",
+      "reassurance": "No obligation · No fees · Takes 2 minutes",
+      "imageAlt": "Row of rented homes on a quiet street"
+    },
+    "howItWorks": {
+      "eyebrow": "How it works",
+      "title": "Three steps to a clear offer",
+      "step1Title": "Tell us about your property",
+      "step1Body": "Share the key details in a few minutes: property type, location, rental situation and your timeline.",
+      "step2Title": "A personal call and viewing",
+      "step2Body": "A dedicated contact calls you, discusses your situation and schedules a viewing, with respect for your tenants.",
+      "step3Title": "You receive a no-obligation offer",
+      "step3Body": "Within five working days of the viewing you receive a written offer with its reasoning. Happy with it? We arrange the notary.",
+      "link": "More about our process"
+    },
+    "whatWeBuy": {
+      "eyebrow": "What we buy",
+      "title": "From a single apartment to an entire portfolio",
+      "intro": "We buy rented homes in any condition, in the Netherlands and Germany. Even if the property is partly vacant or needs maintenance.",
+      "link": "See what we buy"
+    },
+    "why": {
+      "eyebrow": "Why Huurbaken",
+      "title": "A calm sale, without surprises",
+      "point1Title": "Your tenants stay",
+      "point1Body": "We take over existing leases as they are. Nobody has to move out.",
+      "point2Title": "No agent or selling fees",
+      "point2Body": "Our offer is what you receive. We pay the notary costs for the transfer.",
+      "point3Title": "One dedicated contact",
+      "point3Body": "From the first call to the notary, you deal with the same person.",
+      "point4Title": "Transparent reasoning",
+      "point4Body": "You see how we reach our offer: rental income, condition and market data.",
+      "stat1Value": "5",
+      "stat1Label": "working days from viewing to offer",
+      "stat2Value": "€0",
+      "stat2Label": "costs to you as the seller",
+      "stat3Value": "2",
+      "stat3Label": "countries: the Netherlands and Germany",
+      "stat4Value": "1",
+      "stat4Label": "dedicated contact, start to finish"
+    },
+    "testimonials": {
+      "eyebrow": "Experiences",
+      "title": "What landlords say",
+      "disclaimer": "Fictional testimonials for illustration. Huurbaken is a test project.",
+      "t1Quote": "After twenty years as a landlord I wanted to slow down. My tenants barely noticed the sale.",
+      "t1Name": "Ingrid V.",
+      "t1Meta": "Single-family home, Utrecht",
+      "t2Quote": "The offer came with clear reasoning. I knew exactly where I stood.",
+      "t2Name": "Thomas K.",
+      "t2Meta": "Multi-family building, Leipzig",
+      "t3Quote": "We inherited a building with a shop. Huurbaken handled everything, including the notary.",
+      "t3Name": "Sanne and Mark D.",
+      "t3Meta": "Mixed-use building, Haarlem"
+    },
+    "faqPreview": {
+      "eyebrow": "Frequently asked questions",
+      "title": "Good to know",
+      "link": "See all questions"
+    },
+    "finalCta": {
+      "title": "Curious what your property is worth?",
+      "body": "Fill in the form and receive a no-obligation offer. It takes two minutes and commits you to nothing.",
+      "secondary": "Want to know more first? See how it works",
+      "imageAlt": "Canal houses along the water in Amsterdam"
+    }
+  },
+  "Faq": {
+    "items": {
+      "tenants": {
+        "q": "What happens to my tenants?",
+        "a": "Nothing changes for them. We take over the existing leases with all rights and obligations. Your tenants simply get a new landlord."
+      },
+      "cost": {
+        "q": "What does it cost me?",
+        "a": "Nothing. You pay no agent commission or selling fees, and we cover the notary costs for the transfer."
+      },
+      "speed": {
+        "q": "How quickly can the sale be completed?",
+        "a": "You receive an offer within five working days of the viewing. After that, you set the pace: the transfer can happen within a few weeks, or later if that suits you better."
+      },
+      "obligation": {
+        "q": "Am I committed to anything if I fill in the form?",
+        "a": "No. The form and our offer are completely free of obligation. You decide only once you have all the information."
+      },
+      "condition": {
+        "q": "Do you buy properties that need maintenance?",
+        "a": "Yes. We buy properties in any condition. We factor maintenance into our offer, so you don't need to fix anything first."
+      },
+      "price": {
+        "q": "How do you determine the price?",
+        "a": "We look at rental income, the leases, the property's condition, its location and recent sales nearby. You receive an overview of these points with our offer."
+      },
+      "countries": {
+        "q": "Which regions do you buy in?",
+        "a": "Throughout the Netherlands and Germany. Our team speaks Dutch, German and English."
+      },
+      "data": {
+        "q": "What do you do with my data?",
+        "a": "We only use your details to contact you about your property. Read more in our privacy statement."
+      }
+    }
+  },
+  "HowItWorksPage": {
+    "eyebrow": "Our process",
+    "title": "How a sale to Huurbaken works",
+    "intro": "Clear, personal and at your pace. Here's what to expect, from first contact to the transfer at the notary.",
+    "s1Title": "Your request",
+    "s1Body": "You fill in the form with your property's basic details. It takes about two minutes.",
+    "s1Time": "Day 1",
+    "s2Title": "Introductory call",
+    "s2Body": "Within two working days your dedicated contact calls you. We discuss your situation, the leases and your wishes.",
+    "s2Time": "Within 2 working days",
+    "s3Title": "Viewing",
+    "s3Body": "We schedule a viewing together with you and your tenants. We announce ourselves properly and keep it brief.",
+    "s3Time": "By arrangement",
+    "s4Title": "Written offer",
+    "s4Body": "You receive a no-obligation offer with its reasoning. Questions? We go through it together.",
+    "s4Time": "Within 5 working days",
+    "s5Title": "Notary and transfer",
+    "s5Body": "If you accept, we arrange the notary and the transfer of the leases. You choose the date.",
+    "s5Time": "Whenever suits you",
+    "tenantsTitle": "And your tenants?",
+    "tenantsBody": "Your tenants keep their lease, their rent and their rights. We introduce ourselves to them personally and become their point of contact from the transfer onwards.",
+    "imageAlt": "Keys being handed over at a front door"
+  },
+  "WhatWeBuyPage": {
+    "eyebrow": "What we buy",
+    "title": "Rented property of every kind and condition",
+    "intro": "Whether it's one apartment or a portfolio of dozens of homes: if it's rented, or partly rented, we'd be glad to take a look.",
+    "typesTitle": "Property types",
+    "situationsTitle": "Situations where landlords contact us",
+    "situations": {
+      "retire": "You want to stop letting or are retiring",
+      "inherit": "You have inherited a rented property",
+      "maintenance": "Major maintenance is coming up",
+      "regulation": "New rules make letting more complex",
+      "reinvest": "You want to put your capital to other use",
+      "partial": "Your property is partly vacant"
+    },
+    "criteriaTitle": "What we look for",
+    "criteria": {
+      "location": "Located in the Netherlands or Germany",
+      "status": "Fully rented, partly rented or vacant",
+      "condition": "In any state of repair",
+      "size": "From 1 to over 100 residential units"
+    },
+    "imageAlt": "Apartment building with several rental units"
+  },
+  "AboutPage": {
+    "eyebrow": "About us",
+    "title": "A guiding light for landlords",
+    "intro": "The name says it all: huur is Dutch for rent, baken means beacon. We want to be a steady point of reference for landlords who want to sell, with a fair process for you and your tenants.",
+    "storyTitle": "Our story",
+    "story1": "Huurbaken was founded in Berlin by a small team with property experience in the Netherlands and Germany. We saw how often landlords got stuck: selling on the open market usually means tenants must leave, or buyers drop out.",
+    "story2": "So we buy rented property as it is. That way you sell when it suits you, and your tenants keep their home.",
+    "valuesTitle": "What we stand for",
+    "v1Title": "Calm",
+    "v1Body": "No pressure, no rush. You set the pace.",
+    "v2Title": "Openness",
+    "v2Body": "We show how our offer comes about.",
+    "v3Title": "Humanity",
+    "v3Body": "Behind every property are people: you and your tenants.",
+    "fictional": "Please note: Huurbaken is a fictional company created for a test assignment. All names, figures and details on this website are made up.",
+    "imageAlt": "Living room with large windows overlooking snowy trees"
+  },
+  "FaqPage": {
+    "eyebrow": "Help",
+    "title": "Frequently asked questions",
+    "intro": "Can't find your question? Feel free to get in touch.",
+    "contactCta": "Email us"
+  },
+  "PrivacyPage": {
+    "title": "Privacy statement",
+    "updated": "Last updated: 6 December 2026",
+    "notice": "Sample text for a fictional company. Not legal advice.",
+    "controller": {
+      "title": "Data controller",
+      "body": "Huurbaken GmbH (fictional), Musterstraße 1, 10115 Berlin, Germany. Email: privacy@huurbaken.example."
+    },
+    "data": {
+      "title": "What data we process",
+      "body": "When you fill in the form, we process your name, email address, phone number (optional), your property details and your message. To prevent abuse, we also use your IP address temporarily."
+    },
+    "purpose": {
+      "title": "Why we use your data",
+      "body": "We use your data solely to contact you about the possible purchase of your property and to make you an offer."
+    },
+    "legalBasis": {
+      "title": "Legal basis",
+      "body": "Your consent (Art. 6(1)(a) GDPR) and steps taken at your request before entering into a contract (Art. 6(1)(b) GDPR)."
+    },
+    "retention": {
+      "title": "Retention",
+      "body": "If no agreement is reached, we delete your data no later than twelve months after our last contact."
+    },
+    "sharing": {
+      "title": "Sharing with third parties",
+      "body": "We never sell your data. We only work with service providers needed for this website, such as hosting, database and email, with whom data processing agreements are in place."
+    },
+    "cookies": {
+      "title": "Cookies and local storage",
+      "body": "We only use a functional cookie to remember your language choice, and no tracking or advertising cookies. Form data you haven't submitted yet stays only in your own browser."
+    },
+    "rights": {
+      "title": "Your rights",
+      "body": "You have the right to access, correct, delete, restrict and port your data, and you can withdraw your consent at any time. You may also lodge a complaint with a supervisory authority."
+    }
+  },
+  "ImprintPage": {
+    "title": "Imprint",
+    "notice": "Fictional details for a test assignment.",
+    "providerTitle": "Provider according to § 5 DDG",
+    "company": "Huurbaken GmbH (fictional)",
+    "representedTitle": "Represented by",
+    "represented": "Max Mustermann, Erika Mustermann (fictional)",
+    "registerTitle": "Commercial register",
+    "register": "Local Court Charlottenburg, HRB 000000 (fictional)",
+    "vatTitle": "VAT ID",
+    "vat": "DE000000000 (fictional)",
+    "responsibleTitle": "Responsible for content",
+    "responsible": "Max Mustermann, address as above",
+    "disputeTitle": "Dispute resolution",
+    "dispute": "We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board."
+  },
+  "ThankYouPage": {
+    "title": "Thank you, we've received your request",
+    "body": "You'll receive a confirmation email shortly. Within two working days your dedicated contact will call you to discuss your situation.",
+    "nextTitle": "What happens next?",
+    "next1": "We review your details",
+    "next2": "Your contact calls you",
+    "next3": "We schedule a viewing together",
+    "backHome": "Back to the home page"
+  },
+  "Common": {
+    "photoBy": "Photo: {name} on Unsplash"
   }
 }

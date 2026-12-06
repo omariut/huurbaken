@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  images: {
+    // Unsplash photos are hotlinked (see lib/images.ts).
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

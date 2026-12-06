@@ -3,6 +3,8 @@ import { Fraunces, Manrope } from "next/font/google";
 import { locale as rootLocale } from "next/root-params";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { siteUrl } from "@/lib/metadata";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -20,9 +22,15 @@ const manrope = Manrope({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Huurbaken",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Metadata");
+  return {
+    metadataBase: siteUrl(),
+    title: { default: `Huurbaken | ${t("homeTitle")}`, template: "%s | Huurbaken" },
+    description: t("siteDescription"),
+    openGraph: { siteName: "Huurbaken", type: "website" },
+  };
+}
 
 // Required with cacheComponents: every root param needs at least one
 // known value at build time. This also prerenders /nl and /en statically.
