@@ -115,6 +115,23 @@ The seed also creates `viewer@huurbaken.test` / `huurbaken-viewer-2026`, a signe
 | `npm run check` | Lint, i18n check and build in one go |
 | `npm run db:types` | Regenerate `lib/supabase/database.types.ts` from the local database |
 
+### Tests
+
+| Command | What it does |
+|---|---|
+| `npm test` | **Unit tests** (Vitest, ~0.3 s): lead schema rules, admin filter parsing, CSV escaping and formula-injection guard, email HTML escaping and sender, city coordinates, the i18n key checker |
+| `npm run test:e2e` | **Integration tests** (Playwright, ~1 min): builds the app, starts it on port 3100 against the local Supabase stack, and drives the installed Chrome |
+| `npm run test:e2e:ui` | The same, in Playwright's interactive UI |
+
+The integration suite needs the local stack (`npx supabase start && npx supabase db reset`). It covers:
+- every public page in both languages, redirects, the language switch, the 404, SEO tags, sitemap and robots, and mobile navigation
+- the lead form: prefill, per-step validation, the postcode-per-country rule, switching language mid-form, jumping back to an incomplete step, submission stored in the database, photo upload
+- spam protection: honeypot, minimum fill time, rate limit
+- emails: they're sent to a local mock of the Resend API, then checked for language, sender, HTML escaping and the admin link
+- admin: access control (signed out, non-admin, CSV 403s), dashboard, URL filters, CSV contents, status changes with timeline, notes, pipeline drag with mouse and keyboard, rollback on a failed save, the map, sign-out
+
+Test data uses `@e2e.test` email addresses and is removed after each run.
+
 ### Environment variables
 
 See [`.env.example`](.env.example).
@@ -125,7 +142,7 @@ See [`.env.example`](.env.example).
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | public | Publishable (anon) key; RLS decides what it can do (nothing on our tables) |
 | `SUPABASE_SERVICE_ROLE_KEY` | **server only** | Secret / service-role key; bypasses RLS; used only in server code (`import "server-only"`) |
 | `RESEND_API_KEY` | **server only** | Resend API key; leave empty to skip emails |
-| `EMAIL_FROM` | server | Sender address, e.g. `Huurbaken <onboarding@resend.dev>` |
+| `EMAIL_FROM` | server | Sender **address** (the sender name is always "Huurbaken"): `onboarding@resend.dev` until you verify a domain in Resend |
 | `LEAD_ALERT_EMAIL` | server | Recipient of new-lead alerts |
 | `SITE_URL` | server | Public URL for canonical, hreflang, sitemap and email links (auto-detected on Vercel) |
 | `RATE_LIMIT_SALT` | server | Random string used to hash IPs for the rate limit |
@@ -152,7 +169,7 @@ See [`.env.example`](.env.example).
 ### 3. Resend (optional)
 - Without a verified domain, Resend only delivers **from** `onboarding@resend.dev` **to** your own Resend account email.
 - For a demo: set `LEAD_ALERT_EMAIL` to that address and use it as the owner email when testing the form.
-- For real use: verify a domain and set `EMAIL_FROM`.
+- Emails always show **Huurbaken** as the sender name. For real use, verify a domain and set `EMAIL_FROM` to an address on it (e.g. `hallo@yourdomain`).
 
 ---
 
