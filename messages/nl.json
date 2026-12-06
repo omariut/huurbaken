@@ -401,8 +401,6 @@
       "tooHigh": "Dat getal is te hoog.",
       "invalidEmail": "Vul een geldig e-mailadres in.",
       "invalidPhone": "Vul een geldig telefoonnummer in.",
-      "invalidPostcodeNL": "Vul een Nederlandse postcode in, zoals 1012 AB.",
-      "invalidPostcodeDE": "Vul een Duitse postcode van vijf cijfers in, zoals 10115.",
       "consentRequired": "Uw toestemming is nodig om contact met u op te nemen.",
       "invalidPhoto": "Een van de foto's is ongeldig. Verwijder hem en probeer opnieuw.",
       "tooManyPhotos": "U kunt maximaal 5 foto's toevoegen."

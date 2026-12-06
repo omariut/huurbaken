@@ -6,13 +6,6 @@ import { MAX_PHOTOS, PENDING_PHOTO_PATH } from "@/lib/lead-photos";
 // Messages are translation keys ("LeadForm.errors.<key>"), not text, so
 // the same schema produces Dutch or English errors depending on the UI.
 
-const NL_POSTCODE = /^[1-9]\d{3}\s?[a-zA-Z]{2}$/;
-const DE_POSTCODE = /^\d{5}$/;
-
-// Inputs the postcode rule depends on; see `when` below.
-const postcodeInputs = z.object({ postcode: z.string().trim().min(1), country: z.enum(countries) });
-const postcodeReady = (payload: { value: unknown }) => postcodeInputs.safeParse(payload.value).success;
-
 const requiredText = (max: number) =>
   z.string().trim().min(1, "required").max(max, "tooLong");
 const optionalText = (max: number) => z.string().trim().max(max, "tooLong");
@@ -36,7 +29,9 @@ export const leadSchema = z
       .transform((v) => (v === "" ? undefined : Number(v.replace(",", ".")))),
     // Step 2: location
     street: optionalText(160),
-    postcode: z.string().trim().min(1, "required"),
+    // Free text: owners know their postcode better than any regex (and
+    // formats differ per country). Required so the team can locate it.
+    postcode: requiredText(20),
     city: requiredText(100),
     country: z.enum(countries, { error: "invalidOption" }),
     // Step 3: timeline
@@ -52,30 +47,7 @@ export const leadSchema = z
       .trim()
       .regex(/^([+\d][\d\s\-()/]{5,24})?$/, "invalidPhone"),
     consent: z.boolean().refine((v) => v, "consentRequired"),
-  })
-  // Cross-field rule: the postcode format depends on the country.
-  // By default Zod 4 skips object-level refinements once any field has an
-  // aborting issue (e.g. an empty enum on a later form step), which hid
-  // this error until the final submit. `when` runs it as soon as the two
-  // fields it needs are valid, regardless of the rest of the form.
-  .refine((v) => v.country !== "NL" || NL_POSTCODE.test(v.postcode), {
-    path: ["postcode"],
-    message: "invalidPostcodeNL",
-    when: postcodeReady,
-  })
-  .refine((v) => v.country !== "DE" || DE_POSTCODE.test(v.postcode), {
-    path: ["postcode"],
-    message: "invalidPostcodeDE",
-    when: postcodeReady,
-  })
-  .transform((v) => ({
-    ...v,
-    // Store NL postcodes uniformly as "1234 AB".
-    postcode:
-      v.country === "NL"
-        ? v.postcode.replace(/\s/g, "").toUpperCase().replace(/^(\d{4})/, "$1 ")
-        : v.postcode,
-  }));
+  });
 
 export type LeadFormInput = z.input<typeof leadSchema>;
 export type LeadData = z.output<typeof leadSchema>;

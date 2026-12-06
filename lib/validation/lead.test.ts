@@ -28,7 +28,7 @@ describe("leadSchema", () => {
     const result = leadSchema.parse(valid);
     expect(result.units).toBe(8);
     expect(result.monthlyRent).toBe(7400);
-    expect(result.postcode).toBe("1012 AB"); // NL postcodes are normalized
+    expect(result.postcode).toBe("1012ab"); // stored as typed
     expect(result.photos).toEqual([]);
   });
 
@@ -38,28 +38,22 @@ describe("leadSchema", () => {
     expect(errorFor({ city: "   " }, "city")).toBe("required"); // trimmed first
   });
 
-  describe("postcode depends on the country", () => {
-    it.each(["1012 AB", "1012ab", "9999 ZZ"])("accepts Dutch %s", (postcode) => {
-      expect(errorFor({ postcode, country: "NL" }, "postcode")).toBeUndefined();
+  describe("postcode is free text", () => {
+    it.each([
+      ["1012 AB", "NL"],
+      ["10115", "NL"],
+      ["1012 AB", "DE"],
+      ["SW1A 1AA", "DE"],
+      ["onbekend", "NL"],
+    ] as const)("accepts %s with country %s", (postcode, country) => {
+      expect(errorFor({ postcode, country }, "postcode")).toBeUndefined();
     });
-    it.each(["0123 AB", "1012", "10115", "1012 A1"])("rejects %s as a Dutch postcode", (postcode) => {
-      expect(errorFor({ postcode, country: "NL" }, "postcode")).toBe("invalidPostcodeNL");
+    it("stores it as typed, only trimmed", () => {
+      expect(leadSchema.parse({ ...valid, postcode: "  1012ab " }).postcode).toBe("1012ab");
     });
-    it("accepts a five-digit German postcode and keeps it as typed", () => {
-      expect(leadSchema.parse({ ...valid, country: "DE", postcode: "10115" }).postcode).toBe("10115");
-    });
-    it("rejects a Dutch-format postcode for Germany", () => {
-      expect(errorFor({ postcode: "1012 AB", country: "DE" }, "postcode")).toBe("invalidPostcodeDE");
-    });
-    it("still reports the postcode while other fields are invalid", () => {
-      expect(errorFor({ postcode: "nope", ownerName: "" }, "postcode")).toBe("invalidPostcodeNL");
-    });
-    it("checks the postcode on step 2 while later steps are still empty (regression)", () => {
-      // Real form state on step 2: step 3/4 choices are still "" (invalid
-      // enums). Those abort object-level refinements in Zod 4 unless the
-      // refinement declares `when`. Found by the Playwright suite.
-      const onStep2 = { postcode: "1012 AB", country: "DE" as const, timeline: "" as never, consent: false, email: "" };
-      expect(errorFor(onStep2, "postcode")).toBe("invalidPostcodeDE");
+    it("is still required and has a sane length limit", () => {
+      expect(errorFor({ postcode: "  " }, "postcode")).toBe("required");
+      expect(errorFor({ postcode: "x".repeat(21) }, "postcode")).toBe("tooLong");
     });
   });
 

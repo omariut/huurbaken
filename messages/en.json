@@ -401,8 +401,6 @@
       "tooHigh": "That number is too high.",
       "invalidEmail": "Please enter a valid email address.",
       "invalidPhone": "Please enter a valid phone number.",
-      "invalidPostcodeNL": "Please enter a Dutch postcode, like 1012 AB.",
-      "invalidPostcodeDE": "Please enter a five-digit German postcode, like 10115.",
       "consentRequired": "We need your consent to contact you.",
       "invalidPhoto": "One of the photos is invalid. Remove it and try again.",
       "tooManyPhotos": "You can add up to 5 photos."

@@ -43,7 +43,7 @@ export async function Hero() {
                   autoComplete="postal-code"
                   placeholder={t("postcodePlaceholder")}
                   className="h-11 text-base"
-                  maxLength={10}
+                  maxLength={20}
                 />
               </label>
               <label className="space-y-1.5">

@@ -39,12 +39,13 @@ test("shows localized errors and stays on the step", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 2, name: "Het pand" })).toBeVisible();
 });
 
-test("validates the postcode against the chosen country", async ({ page }) => {
+test("accepts any postcode as free text", async ({ page }) => {
   await openForm(page);
   await fillStep1(page);
   await page.getByRole("radio", { name: "Germany" }).check();
+  // A Dutch-format postcode for Germany used to be rejected; now it's free text.
   await fillStep2(page, "en", "Berlin", "1012 AB");
-  await expect(page.getByText("Please enter a five-digit German postcode, like 10115.")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Timeline" })).toBeVisible();
 });
 
 test("submits a lead, stores it and clears the draft", async ({ page }) => {
