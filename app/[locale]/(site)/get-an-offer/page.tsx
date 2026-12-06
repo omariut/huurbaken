@@ -64,7 +64,7 @@ export default async function GetAnOfferPage({ searchParams }: { searchParams: S
       <Container className="grid gap-10 lg:grid-cols-[1.7fr_1fr] lg:gap-14">
         <div className="space-y-8">
           <header className="space-y-3">
-            <p className="text-sm font-semibold uppercase tracking-wider text-brick">{t("eyebrow")}</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-brick-700">{t("eyebrow")}</p>
             <h1 className="text-balance text-4xl sm:text-5xl">{t("title")}</h1>
             <p className="max-w-2xl text-lg">{t("intro")}</p>
           </header>

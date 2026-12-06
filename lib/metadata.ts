@@ -37,7 +37,14 @@ export function pageMetadata(opts: {
     title: opts.title,
     description: opts.description,
     alternates: localeAlternates(opts.locale, opts.href),
-    openGraph: { title: opts.title, description: opts.description, locale: opts.locale },
+    // A page's openGraph object replaces the parent's entirely (shallow
+    // merge), so the locale's generated OG image must be listed again here.
+    openGraph: {
+      title: opts.title,
+      description: opts.description,
+      locale: opts.locale,
+      images: [{ url: `/${opts.locale}/opengraph-image`, width: 1200, height: 630 }],
+    },
     ...(opts.noindex && { robots: { index: false, follow: false } }),
   };
 }

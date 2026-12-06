@@ -17,7 +17,8 @@
     "imprintDescription": "Legal company details of Huurbaken.",
     "thankYouTitle": "Thank you for your request",
     "getOfferTitle": "Get an offer",
-    "getOfferDescription": "Share your rented property's details in four short steps and receive a no-obligation offer."
+    "getOfferDescription": "Share your rented property's details in four short steps and receive a no-obligation offer.",
+    "ogAlt": "Huurbaken: sell your rented property with peace of mind"
   },
   "Header": {
     "skipToContent": "Skip to content",
@@ -578,5 +579,13 @@
       "timeline": "Timeline",
       "message": "Message"
     }
+  },
+  "NotFound": {
+    "metaTitle": "Page not found",
+    "eyebrow": "404",
+    "title": "This page doesn't exist",
+    "body": "The link may be outdated or the address may contain a typo. No worries, we're happy to help you on your way.",
+    "home": "Go to the home page",
+    "offer": "Get an offer"
   }
 }

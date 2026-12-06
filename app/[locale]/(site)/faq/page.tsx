@@ -25,7 +25,7 @@ export default async function FaqPage() {
       <PageHero eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
       <section className="py-16 sm:py-20">
         <Container className="max-w-3xl space-y-8">
-          <FaqList />
+          <FaqList headingLevel={2} />
           <Button asChild variant="outline" size="lg" className="h-11 px-5">
             <a href={`mailto:${tFooter("email")}`}>{t("contactCta")}</a>
           </Button>

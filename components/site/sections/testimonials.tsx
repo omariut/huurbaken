@@ -14,8 +14,7 @@ export async function Testimonials() {
         <SectionHeading id="testimonials-heading" eyebrow={t("eyebrow")} title={t("title")} />
         <ul className="grid gap-6 md:grid-cols-3">
           {items.map((n, i) => (
-            <Reveal key={n} delay={i * 0.08}>
-              <li className="h-full">
+            <Reveal as="li" key={n} delay={i * 0.08} className="h-full">
                 <figure className="flex h-full flex-col justify-between gap-6 rounded-2xl border border-stone-200 bg-stone p-6">
                   <blockquote className="font-heading text-lg leading-snug text-navy">
                     <p>“{t(`t${n}Quote`)}”</p>
@@ -25,7 +24,6 @@ export async function Testimonials() {
                     {t(`t${n}Meta`)}
                   </figcaption>
                 </figure>
-              </li>
             </Reveal>
           ))}
         </ul>

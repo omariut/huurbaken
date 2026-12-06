@@ -208,7 +208,7 @@ export function LeadForm({ initialValues, initialStep }: LeadFormProps) {
       </nav>
 
       <div className="space-y-1">
-        <p className="text-sm font-semibold uppercase tracking-wide text-brick">
+        <p className="text-sm font-semibold uppercase tracking-wide text-brick-700">
           {t("stepOf", { current: step + 1, total: leadSteps.length })}
         </p>
         <h2 ref={headingRef} tabIndex={-1} className="text-2xl outline-none sm:text-3xl">

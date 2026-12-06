@@ -16,8 +16,7 @@ export async function HowItWorksSteps() {
         <SectionHeading id="how-heading" eyebrow={t("eyebrow")} title={t("title")} />
         <ol className="grid gap-6 md:grid-cols-3">
           {steps.map((n, i) => (
-            <Reveal key={n} delay={i * 0.08}>
-              <li className="h-full space-y-3 rounded-2xl border border-stone-200 bg-stone p-6">
+            <Reveal as="li" key={n} delay={i * 0.08} className="h-full space-y-3 rounded-2xl border border-stone-200 bg-stone p-6">
                 <span
                   aria-hidden="true"
                   className="flex size-10 items-center justify-center rounded-full bg-navy font-heading text-lg font-semibold text-amber"
@@ -26,7 +25,6 @@ export async function HowItWorksSteps() {
                 </span>
                 <h3 className="text-xl">{t(`step${n}Title`)}</h3>
                 <p>{t(`step${n}Body`)}</p>
-              </li>
             </Reveal>
           ))}
         </ol>

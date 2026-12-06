@@ -3,7 +3,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import { locale as rootLocale } from "next/root-params";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { siteUrl } from "@/lib/metadata";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -38,6 +38,25 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+// Only namespaces used by Client Components are sent to the browser.
+// Server Components translate on the server, so page copy (FAQ, privacy…)
+// never needs to be serialized into the HTML payload.
+const CLIENT_NAMESPACES = [
+  "Admin",
+  "Header",
+  "LanguageSwitch",
+  "LeadForm",
+  "LocaleNames",
+  "Nav",
+  "PropertyType",
+  "PropertyTypeInfo",
+] as const;
+
+async function clientMessages() {
+  const all = await getMessages();
+  return Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, all[ns]]));
+}
+
 export default async function LocaleLayout({
   children,
 }: LayoutProps<"/[locale]">) {
@@ -50,7 +69,7 @@ export default async function LocaleLayout({
       className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider messages={await clientMessages()}>{children}</NextIntlClientProvider>
       </body>
     </html>
   );

@@ -19,7 +19,7 @@ export async function Hero() {
     <section className="relative overflow-hidden bg-stone">
       <Container className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-24">
         <div className="space-y-6">
-          <p className="text-sm font-semibold uppercase tracking-wider text-brick">
+          <p className="text-sm font-semibold uppercase tracking-wider text-brick-700">
             {t("eyebrow")}
           </p>
           <h1 className="text-balance text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">

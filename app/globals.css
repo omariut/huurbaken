@@ -22,6 +22,10 @@
   --color-amber: #f2a93b;
   --color-amber-600: #d98e1f;
   --color-brick: #b5523b;
+  /* Text-only shade of brick: #b5523b is 4.40:1 on stone (below WCAG AA
+     4.5:1 for small text); this keeps the hue at 5.31:1. Use brick itself
+     for icons and decoration (3:1 is enough there). */
+  --color-brick-700: #a24834;
   --color-stone: #f5f1ea;
   --color-stone-200: #e7e0d3;
   --color-slate: #4a5a67;

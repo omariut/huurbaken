@@ -17,7 +17,8 @@
     "imprintDescription": "Wettelijke bedrijfsgegevens van Huurbaken.",
     "thankYouTitle": "Bedankt voor uw aanvraag",
     "getOfferTitle": "Vraag een bod aan",
-    "getOfferDescription": "Vul in vier korte stappen de gegevens van uw verhuurde pand in en ontvang een vrijblijvend bod."
+    "getOfferDescription": "Vul in vier korte stappen de gegevens van uw verhuurde pand in en ontvang een vrijblijvend bod.",
+    "ogAlt": "Huurbaken: verkoop uw verhuurde woning met rust"
   },
   "Header": {
     "skipToContent": "Naar de inhoud",
@@ -578,5 +579,13 @@
       "timeline": "Planning",
       "message": "Bericht"
     }
+  },
+  "NotFound": {
+    "metaTitle": "Pagina niet gevonden",
+    "eyebrow": "404",
+    "title": "Deze pagina bestaat niet",
+    "body": "Misschien is de link verouderd of zit er een typfout in het adres. Geen zorgen, we helpen u graag verder.",
+    "home": "Naar de startpagina",
+    "offer": "Vraag een bod aan"
   }
 }

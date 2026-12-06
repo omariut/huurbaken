@@ -41,11 +41,9 @@ export default async function AboutPage() {
           <h2 className="text-3xl">{t("valuesTitle")}</h2>
           <ul className="grid gap-6 md:grid-cols-3">
             {values.map((n, i) => (
-              <Reveal key={n} delay={i * 0.08}>
-                <li className="h-full rounded-2xl border border-stone-200 bg-stone p-6">
+              <Reveal as="li" key={n} delay={i * 0.08} className="h-full rounded-2xl border border-stone-200 bg-stone p-6">
                   <h3 className="text-xl">{t(`v${n}Title`)}</h3>
                   <p className="mt-2">{t(`v${n}Body`)}</p>
-                </li>
               </Reveal>
             ))}
           </ul>

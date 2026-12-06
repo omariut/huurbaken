@@ -30,18 +30,16 @@ export default async function HowItWorksPage() {
         <Container className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <ol className="relative space-y-8 border-l-2 border-stone-200 pl-8">
             {steps.map((n) => (
-              <Reveal key={n}>
-                <li className="relative">
+              <Reveal as="li" key={n} className="relative">
                   <span
                     aria-hidden="true"
                     className="absolute -left-[3.05rem] flex size-9 items-center justify-center rounded-full bg-navy font-heading font-semibold text-amber"
                   >
                     {n}
                   </span>
-                  <p className="text-sm font-semibold uppercase tracking-wide text-brick">{t(`s${n}Time`)}</p>
+                  <p className="text-sm font-semibold uppercase tracking-wide text-brick-700">{t(`s${n}Time`)}</p>
                   <h2 className="mt-1 text-2xl">{t(`s${n}Title`)}</h2>
                   <p className="mt-2 max-w-prose">{t(`s${n}Body`)}</p>
-                </li>
               </Reveal>
             ))}
           </ol>

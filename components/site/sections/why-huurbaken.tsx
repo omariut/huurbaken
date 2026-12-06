@@ -38,13 +38,12 @@ export async function WhyHuurbaken() {
         </div>
         <dl className="grid grid-cols-2 gap-4 self-center">
           {stats.map((n, i) => (
-            <Reveal key={n} delay={i * 0.08}>
-              <div className="flex h-full flex-col gap-2 rounded-2xl bg-navy-700 p-6">
+            // A <div> grouping one dt/dd pair is valid inside <dl>.
+            <Reveal key={n} delay={i * 0.08} className="flex h-full flex-col gap-2 rounded-2xl bg-navy-700 p-6">
                 <dt className="order-2 text-sm text-stone/80">{t(`stat${n}Label`)}</dt>
                 <dd className="order-1 font-heading text-4xl font-semibold text-amber sm:text-5xl">
                   {t(`stat${n}Value`)}
                 </dd>
-              </div>
             </Reveal>
           ))}
         </dl>
