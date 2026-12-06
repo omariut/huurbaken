@@ -33,6 +33,8 @@ export async function signIn(_prev: SignInState, formData: FormData): Promise<Si
 
 export async function signOut(locale: "nl" | "en") {
   const supabase = await createClient();
-  await supabase.auth.signOut();
+  // "local": end this browser's session only. The default ("global")
+  // would also sign the admin out on every other device.
+  await supabase.auth.signOut({ scope: "local" });
   redirect(getPathname({ href: "/admin/login", locale }));
 }
