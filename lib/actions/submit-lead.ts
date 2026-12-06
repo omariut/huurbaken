@@ -1,7 +1,9 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { getPathname } from "@/i18n/navigation";
+import { sendLeadEmails } from "@/lib/email/lead-emails";
 import { approximateCoordinates } from "@/lib/geo";
 import { allowLeadSubmission } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -53,7 +55,7 @@ export async function submitLead(values: unknown, meta: unknown): Promise<Submit
   // Service-role client: anon has no insert rights (RLS), and this key
   // never leaves the server. Input is already validated above.
   const supabase = createAdminClient();
-  const { error } = await supabase.from("leads").insert({
+  const { data: inserted, error } = await supabase.from("leads").insert({
     locale,
     owner_name: lead.ownerName,
     email: lead.email,
@@ -71,12 +73,18 @@ export async function submitLead(values: unknown, meta: unknown): Promise<Submit
     consent: lead.consent,
     lat: coords?.lat ?? null,
     lng: coords?.lng ?? null,
-  });
+  }).select("id").single();
 
   if (error) {
     console.error("[lead] insert failed", error.message);
     return { ok: false, error: "server" };
   }
+
+  // after() runs once the response (our redirect) has been sent: the owner
+  // sees the thank-you page immediately, emails go out in the background.
+  // Trade-off: if sending fails, the visitor isn't told (but the lead is
+  // stored and visible in admin, so nobody is lost).
+  after(() => sendLeadEmails(lead, inserted.id, locale));
 
   // next/navigation redirect is typed `never`, so TS knows we stop here.
   redirect(getPathname({ href: "/thank-you", locale }));

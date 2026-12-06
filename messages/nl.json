@@ -550,5 +550,33 @@
       "instructions": "Druk op spatie om een kaart op te pakken. Gebruik de pijltjestoetsen om te verplaatsen, spatie om neer te zetten en Escape om te annuleren.",
       "open": "{name} openen"
     }
+  },
+  "Email": {
+    "owner": {
+      "subject": "We hebben uw aanvraag ontvangen",
+      "greeting": "Beste {name},",
+      "intro": "Bedankt voor uw aanvraag voor uw pand in {city}. We hebben uw gegevens goed ontvangen.",
+      "next": "Binnen twee werkdagen belt uw vaste contactpersoon u om uw situatie te bespreken en, als u dat wilt, een bezichtiging in te plannen. Uw aanvraag is volledig vrijblijvend.",
+      "summaryTitle": "Uw gegevens",
+      "closing": "Met vriendelijke groet,",
+      "signature": "Het team van Huurbaken",
+      "footer": "Huurbaken is een fictief bedrijf voor een testopdracht. U ontvangt deze e-mail omdat dit adres is ingevuld op huurbaken."
+    },
+    "team": {
+      "subject": "Nieuwe lead: {type} in {city}",
+      "intro": "Er is een nieuwe aanvraag binnengekomen.",
+      "open": "Open in beheer"
+    },
+    "fields": {
+      "name": "Naam",
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "property": "Pand",
+      "location": "Locatie",
+      "rental": "Huursituatie",
+      "rent": "Bruto huur p/m",
+      "timeline": "Planning",
+      "message": "Bericht"
+    }
   }
 }

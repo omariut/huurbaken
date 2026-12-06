@@ -550,5 +550,33 @@
       "instructions": "Press Space to pick up a card. Use the arrow keys to move it, Space to drop and Escape to cancel.",
       "open": "Open {name}"
     }
+  },
+  "Email": {
+    "owner": {
+      "subject": "We've received your request",
+      "greeting": "Dear {name},",
+      "intro": "Thank you for your request about your property in {city}. We've received your details.",
+      "next": "Within two working days your dedicated contact will call you to discuss your situation and, if you'd like, schedule a viewing. Your request is completely free of obligation.",
+      "summaryTitle": "Your details",
+      "closing": "Kind regards,",
+      "signature": "The Huurbaken team",
+      "footer": "Huurbaken is a fictional company for a test assignment. You're receiving this email because this address was entered on the Huurbaken website."
+    },
+    "team": {
+      "subject": "New lead: {type} in {city}",
+      "intro": "A new request has come in.",
+      "open": "Open in admin"
+    },
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "property": "Property",
+      "location": "Location",
+      "rental": "Rental situation",
+      "rent": "Gross rent p/m",
+      "timeline": "Timeline",
+      "message": "Message"
+    }
   }
 }
