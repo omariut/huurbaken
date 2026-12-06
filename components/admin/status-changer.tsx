@@ -15,8 +15,8 @@ export function StatusChanger({ leadId, status }: { leadId: string; status: Lead
     const previous = value;
     setValue(next);
     startTransition(async () => {
-      const result = await updateLeadStatus(leadId, next);
-      if (result.ok) {
+      const result = await updateLeadStatus(leadId, next).catch(() => null);
+      if (result?.ok) {
         toast.success(t("detail.statusSaved", { status: t(`status.${next}`) }));
       } else {
         setValue(previous); // roll back the select

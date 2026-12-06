@@ -562,7 +562,7 @@
     },
     "pipeline": {
       "title": "Pijplijn",
-      "intro": "Sleep een kaart naar een andere kolom om de status te wijzigen. Met het toetsenbord: Tab naar een kaart, spatie om op te pakken, pijltjes om te verplaatsen, spatie om neer te zetten.",
+      "intro": "Sleep een kaart naar een andere kolom om de status te wijzigen. Met het toetsenbord: Tab naar de greep van een kaart, spatie om op te pakken, pijltjes om per kolom te verplaatsen, spatie om neer te zetten.",
       "empty": "Geen leads",
       "moved": "{name} verplaatst naar {status}",
       "failed": "Verplaatsen mislukt, wijziging teruggedraaid.",

@@ -10,6 +10,7 @@ import {
   useSensor,
   useSensors,
   type DragEndEvent,
+  type KeyboardCoordinateGetter,
 } from "@dnd-kit/core";
 import { CSS } from "@dnd-kit/utilities";
 import { GripVerticalIcon } from "lucide-react";
@@ -33,6 +34,23 @@ export type PipelineLead = {
 
 type Move = { id: string; status: LeadStatus };
 
+// Columns are w-64 (256px) + gap-4 (16px). One arrow press = one column,
+// instead of dnd-kit's default 25px nudge (~11 presses per column).
+const COLUMN_STEP = 272;
+const columnCoordinates: KeyboardCoordinateGetter = (event, { currentCoordinates }) => {
+  switch (event.code) {
+    case "ArrowRight":
+      return { ...currentCoordinates, x: currentCoordinates.x + COLUMN_STEP };
+    case "ArrowLeft":
+      return { ...currentCoordinates, x: currentCoordinates.x - COLUMN_STEP };
+    case "ArrowDown":
+      return { ...currentCoordinates, y: currentCoordinates.y + 48 };
+    case "ArrowUp":
+      return { ...currentCoordinates, y: currentCoordinates.y - 48 };
+  }
+  return undefined;
+};
+
 export function KanbanBoard({ leads }: { leads: PipelineLead[] }) {
   const t = useTranslations("Admin");
   const tType = useTranslations("PropertyType");
@@ -49,7 +67,7 @@ export function KanbanBoard({ leads }: { leads: PipelineLead[] }) {
   const sensors = useSensors(
     // 6px of movement before a drag starts, so clicks on links still work.
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(KeyboardSensor),
+    useSensor(KeyboardSensor, { coordinateGetter: columnCoordinates }),
   );
 
   const nameOf = (id: string | number) => board.find((l) => l.id === id)?.owner_name ?? "";
@@ -64,8 +82,10 @@ export function KanbanBoard({ leads }: { leads: PipelineLead[] }) {
 
     startTransition(async () => {
       applyMove({ id: lead.id, status });
-      const result = await updateLeadStatus(lead.id, status);
-      if (result.ok) toast.success(t("pipeline.moved", { name: lead.owner_name, status: t(`status.${status}`) }));
+      // A network failure throws instead of returning { ok: false }; both
+      // end the transition, so the optimistic move rolls back either way.
+      const result = await updateLeadStatus(lead.id, status).catch(() => null);
+      if (result?.ok) toast.success(t("pipeline.moved", { name: lead.owner_name, status: t(`status.${status}`) }));
       else toast.error(t("pipeline.failed"));
     });
   };

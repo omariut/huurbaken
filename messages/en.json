@@ -562,7 +562,7 @@
     },
     "pipeline": {
       "title": "Pipeline",
-      "intro": "Drag a card to another column to change its status. With the keyboard: Tab to a card, Space to pick up, arrow keys to move, Space to drop.",
+      "intro": "Drag a card to another column to change its status. With the keyboard: Tab to a card's handle, Space to pick it up, arrow keys to move one column at a time, Space to drop.",
       "empty": "No leads",
       "moved": "{name} moved to {status}",
       "failed": "Move failed, change rolled back.",
