@@ -118,6 +118,22 @@ describe("leadSchema", () => {
   });
 });
 
+describe("map pin coordinates", () => {
+  it("are optional", () => {
+    const r = leadSchema.parse(valid);
+    expect(r.lat).toBeUndefined();
+    expect(r.lng).toBeUndefined();
+  });
+  it("accept a real location", () => {
+    const r = leadSchema.parse({ ...valid, lat: 52.09123, lng: 5.12345 });
+    expect([r.lat, r.lng]).toEqual([52.09123, 5.12345]);
+  });
+  it("reject impossible values", () => {
+    expect(leadSchema.safeParse({ ...valid, lat: 91, lng: 5 }).success).toBe(false);
+    expect(leadSchema.safeParse({ ...valid, lat: 52, lng: 181 }).success).toBe(false);
+  });
+});
+
 describe("leadSteps", () => {
   it("assigns every form field to exactly one step", () => {
     const stepFields = leadSteps.flatMap((s) => s.fields as readonly string[]);

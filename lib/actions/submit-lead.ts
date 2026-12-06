@@ -70,7 +70,9 @@ export async function submitLead(values: unknown, meta: unknown): Promise<Submit
   if (!(await allowLeadSubmission())) return { ok: false, error: "rateLimited" };
 
   const lead = parsed.data;
-  const coords = approximateCoordinates(lead.city);
+  // Prefer the owner's map pin; otherwise approximate from the city name.
+  const coords =
+    lead.lat != null && lead.lng != null ? { lat: lead.lat, lng: lead.lng } : approximateCoordinates(lead.city);
   // Service-role client: anon has no insert rights (RLS), and this key
   // never leaves the server. Input is already validated above.
   const supabase = createAdminClient();

@@ -3,6 +3,7 @@ import { ArrowLeftIcon, MailIcon, PhoneIcon } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getAdminSession } from "@/lib/auth";
+import { approximateCoordinates } from "@/lib/geo";
 import { getLeadDetail, getLeadPhotoUrls } from "@/lib/admin/leads";
 import type { LeadStatus } from "@/lib/lead-options";
 import { NoteForm } from "@/components/admin/note-form";
@@ -46,6 +47,14 @@ export default async function LeadDetailPage({ params }: PageProps<"/[locale]/ad
     [t("detail.fields.timeline"), tForm(`timeline.${lead.timeline as "asap"}`)],
   ];
 
+  // A pin matching the city-centre lookup means no exact pin was placed.
+  const approx = approximateCoordinates(lead.city);
+  const hasCoords = lead.lat != null && lead.lng != null;
+  const isApprox = hasCoords && approx != null && approx.lat === lead.lat && approx.lng === lead.lng;
+  const osmUrl = hasCoords
+    ? `https://www.openstreetmap.org/?mlat=${lead.lat}&mlon=${lead.lng}#map=17/${lead.lat}/${lead.lng}`
+    : null;
+
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <Link href="/admin/leads" className="inline-flex items-center gap-1 text-sm font-semibold text-navy hover:underline">
@@ -72,6 +81,21 @@ export default async function LeadDetailPage({ params }: PageProps<"/[locale]/ad
                   <dd className="mt-0.5 text-ink">{value}</dd>
                 </div>
               ))}
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide">{t("detail.fields.location")}</dt>
+                <dd className="mt-0.5 text-ink">
+                  {osmUrl ? (
+                    <>
+                      {isApprox ? t("detail.locationApprox") : t("detail.locationPin")} ·{" "}
+                      <a href={osmUrl} target="_blank" rel="noopener" className="font-medium text-navy underline underline-offset-2">
+                        {t("detail.openMap")}
+                      </a>
+                    </>
+                  ) : (
+                    t("detail.unknown")
+                  )}
+                </dd>
+              </div>
             </dl>
           </section>
 

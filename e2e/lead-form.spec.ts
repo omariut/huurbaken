@@ -73,6 +73,43 @@ test("submits a lead, stores it and clears the draft", async ({ page }) => {
   });
 });
 
+test("a map pin on step 2 stores the exact location", async ({ page }) => {
+  const email = testEmail("pin");
+  await openForm(page);
+  await fillStep1(page);
+  await page.getByLabel("Postcode", { exact: true }).fill("3511 AB");
+  await page.getByLabel("City", { exact: true }).fill("Utrecht");
+  const map = page.getByRole("region", { name: "Map to mark your property's location" });
+  await map.scrollIntoViewIfNeeded(); // it sits below the fold in a 720px window
+  await expect(map).toBeVisible();
+  // Leaflet needs a moment to centre on the typed city.
+  await page.waitForTimeout(500);
+  const box = (await map.boundingBox())!;
+  // Click away from the centre so the pin differs from the city-centre fallback.
+  await page.mouse.click(box.x + box.width * 0.7, box.y + box.height * 0.35);
+  await expect(page.getByText("Pin placed")).toBeVisible();
+
+  // Removing and placing again works.
+  await page.getByRole("button", { name: "Remove pin" }).click();
+  await expect(page.getByText("Pin placed")).toHaveCount(0);
+  await page.mouse.click(box.x + box.width * 0.7, box.y + box.height * 0.35);
+  await expect(page.getByText("Pin placed")).toBeVisible();
+
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("radio", { name: "As soon as possible" }).check();
+  await page.getByRole("button", { name: "Next" }).click();
+  await fillStep4AndSubmit(page, "en", "E2E Pin Owner", email);
+  await expect(page).toHaveURL(/thank-you$/);
+
+  const { data } = await db().from("leads").select("lat, lng").eq("email", email).single();
+  // Near Utrecht, but not the stored city-centre value (52.0907, 5.1214).
+  expect(data!.lat).toBeGreaterThan(51.9);
+  expect(data!.lat).toBeLessThan(52.3);
+  expect(data!.lng).toBeGreaterThan(4.9);
+  expect(data!.lng).toBeLessThan(5.4);
+  expect([data!.lat, data!.lng]).not.toEqual([52.0907, 5.1214]);
+});
+
 test("switching language mid-form keeps the step and the answers", async ({ page }) => {
   await openForm(page, "nl");
   await fillStep1(page, "nl");

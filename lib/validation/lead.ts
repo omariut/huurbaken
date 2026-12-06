@@ -34,6 +34,10 @@ export const leadSchema = z
     postcode: requiredText(20),
     city: requiredText(100),
     country: z.enum(countries, { error: "invalidOption" }),
+    // Optional exact location from the map pin on step 2. Without it, the
+    // server falls back to an approximate city centre (lib/geo.ts).
+    lat: z.number().min(-90).max(90).optional(),
+    lng: z.number().min(-180).max(180).optional(),
     // Step 3: timeline
     timeline: z.enum(timelines, { error: "invalidOption" }),
     message: optionalText(2000),
@@ -56,7 +60,7 @@ export type LeadField = keyof LeadFormInput;
 /** Fields validated per form step, in order. */
 export const leadSteps = [
   { id: "property", fields: ["propertyType", "units", "rentalStatus", "monthlyRent"] },
-  { id: "location", fields: ["street", "postcode", "city", "country"] },
+  { id: "location", fields: ["street", "postcode", "city", "country", "lat", "lng"] },
   { id: "timeline", fields: ["timeline", "message", "photos"] },
   { id: "contact", fields: ["ownerName", "email", "phone", "consent"] },
 ] as const satisfies readonly { id: string; fields: readonly LeadField[] }[];
@@ -70,6 +74,8 @@ export const emptyLead: LeadFormInput = {
   postcode: "",
   city: "",
   country: "NL",
+  lat: undefined,
+  lng: undefined,
   timeline: "" as LeadFormInput["timeline"],
   message: "",
   photos: [],

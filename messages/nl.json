@@ -370,7 +370,12 @@
       "phone": "Telefoonnummer (optioneel)",
       "phoneHint": "Dan kunnen we u sneller bellen.",
       "consent": "Ik ga akkoord dat Huurbaken mijn gegevens gebruikt om contact met mij op te nemen over mijn pand, zoals beschreven in de <link>privacyverklaring</link>.",
-      "honeypot": "Laat dit veld leeg"
+      "honeypot": "Laat dit veld leeg",
+      "location": "Exacte locatie (optioneel)",
+      "locationHint": "Klik op de kaart of sleep de pin naar uw pand. Zo vinden we het meteen.",
+      "locationSet": "Pin geplaatst",
+      "removePin": "Pin verwijderen",
+      "mapLabel": "Kaart om de locatie van uw pand aan te geven"
     },
     "rentalStatus": {
       "fully_rented": "Volledig verhuurd",
@@ -533,7 +538,8 @@
         "email": "E-mail",
         "phone": "Telefoon",
         "locale": "Taal",
-        "consent": "Toestemming"
+        "consent": "Toestemming",
+        "location": "Locatie"
       },
       "consentGiven": "Gegeven bij aanvraag",
       "unknown": "Onbekend",
@@ -556,7 +562,10 @@
       "photos": "Foto's",
       "noPhotos": "Geen foto's meegestuurd.",
       "photoAlt": "Foto {n} van het pand van {name}",
-      "photosExpire": "Links zijn 1 uur geldig."
+      "photosExpire": "Links zijn 1 uur geldig.",
+      "locationPin": "Exacte pin van de eigenaar",
+      "locationApprox": "Bij benadering (centrum van de plaats)",
+      "openMap": "Openen in OpenStreetMap"
     },
     "pipeline": {
       "title": "Pijplijn",

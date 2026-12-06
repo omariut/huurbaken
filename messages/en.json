@@ -370,7 +370,12 @@
       "phone": "Phone number (optional)",
       "phoneHint": "So we can call you sooner.",
       "consent": "I agree that Huurbaken may use my details to contact me about my property, as described in the <link>privacy statement</link>.",
-      "honeypot": "Leave this field empty"
+      "honeypot": "Leave this field empty",
+      "location": "Exact location (optional)",
+      "locationHint": "Click the map or drag the pin onto your building, so we can find it straight away.",
+      "locationSet": "Pin placed",
+      "removePin": "Remove pin",
+      "mapLabel": "Map to mark your property's location"
     },
     "rentalStatus": {
       "fully_rented": "Fully rented",
@@ -533,7 +538,8 @@
         "email": "Email",
         "phone": "Phone",
         "locale": "Language",
-        "consent": "Consent"
+        "consent": "Consent",
+        "location": "Location"
       },
       "consentGiven": "Given with request",
       "unknown": "Unknown",
@@ -556,7 +562,10 @@
       "photos": "Photos",
       "noPhotos": "No photos submitted.",
       "photoAlt": "Photo {n} of {name}'s property",
-      "photosExpire": "Links are valid for 1 hour."
+      "photosExpire": "Links are valid for 1 hour.",
+      "locationPin": "Exact pin from the owner",
+      "locationApprox": "Approximate (city centre)",
+      "openMap": "Open in OpenStreetMap"
     },
     "pipeline": {
       "title": "Pipeline",

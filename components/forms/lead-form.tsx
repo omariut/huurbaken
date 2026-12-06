@@ -7,6 +7,7 @@ import { CheckIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { submitLead, type SubmitLeadError } from "@/lib/actions/submit-lead";
+import { approximateCoordinates } from "@/lib/geo";
 import { readLeadDraft, writeLeadDraft } from "@/lib/lead-draft";
 import { countries, propertyTypes, rentalStatuses, timelines } from "@/lib/lead-options";
 import {
@@ -23,6 +24,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ChoiceGroup } from "./choice-group";
 import { FormField } from "./form-field";
+import { LocationPickerLoader } from "./location-picker-loader";
 import { PhotoUpload } from "./photo-upload";
 
 type LeadFormProps = {
@@ -177,6 +179,22 @@ export function LeadForm({ initialValues, initialStep }: LeadFormProps) {
   };
   const country = useWatch({ control, name: "country" });
   const photos = useWatch({ control, name: "photos" });
+  const city = useWatch({ control, name: "city" });
+  const lat = useWatch({ control, name: "lat" });
+  const lng = useWatch({ control, name: "lng" });
+  const pin = lat != null && lng != null ? { lat, lng } : null;
+  // Where the map looks before a pin is placed: the typed city, else the country.
+  const cityCentre = approximateCoordinates(city ?? "");
+  const mapCenter: [number, number] = cityCentre
+    ? [cityCentre.lat, cityCentre.lng]
+    : country === "DE"
+      ? [51.1657, 10.4515]
+      : [52.1326, 5.2913];
+  const mapZoom = cityCentre ? 13 : 7;
+  const setPin = (value: { lat: number; lng: number } | null) => {
+    setValue("lat", value?.lat, { shouldDirty: true });
+    setValue("lng", value?.lng, { shouldDirty: true });
+  };
   const stepId = leadSteps[step].id;
 
   return (
@@ -283,6 +301,32 @@ export function LeadForm({ initialValues, initialStep }: LeadFormProps) {
           <FormField id={fid("city")} label={t("fields.city")} error={err("city")}>
             {(aria) => <Input {...aria} {...register("city")} autoComplete="address-level2" className="h-11 text-base" />}
           </FormField>
+        </div>
+        <div className="space-y-2">
+          <p className="text-sm font-semibold text-ink">{t("fields.location")}</p>
+          <p className="text-sm">{t("fields.locationHint")}</p>
+          {/* Mounted only on this step: Leaflet can't measure a hidden container. */}
+          {step === 1 && (
+            <LocationPickerLoader
+              value={pin}
+              center={mapCenter}
+              zoom={mapZoom}
+              onChange={setPin}
+              label={t("fields.mapLabel")}
+            />
+          )}
+          {pin && (
+            <p className="flex items-center gap-3 text-sm" role="status">
+              <span className="font-medium text-success">{t("fields.locationSet")}</span>
+              <button
+                type="button"
+                onClick={() => setPin(null)}
+                className="rounded font-semibold text-navy underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {t("fields.removePin")}
+              </button>
+            </p>
+          )}
         </div>
       </div>
 

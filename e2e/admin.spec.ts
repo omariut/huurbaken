@@ -95,6 +95,16 @@ test.describe("admin", () => {
     expect(data).toEqual([{ from_status: "new", to_status: "viewing" }]);
   });
 
+  test("lead detail labels approximate vs exact locations", async ({ page }) => {
+    // insertTestLead uses Utrecht's city-centre coordinates.
+    await page.goto(`/en/admin/leads/${lead.id}`);
+    await expect(page.getByText("Approximate (city centre)")).toBeVisible();
+    await db().from("leads").update({ lat: 52.0951, lng: 5.1302 }).eq("id", lead.id);
+    await page.reload();
+    await expect(page.getByText("Exact pin from the owner")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Open in OpenStreetMap" })).toHaveAttribute("href", /mlat=52\.0951&mlon=5\.1302/);
+  });
+
   test("adding a note", async ({ page }) => {
     await page.goto(`/en/admin/leads/${lead.id}`);
     await page.getByLabel("New note").fill("Called: wants an offer before February.");
@@ -118,8 +128,13 @@ test.describe("admin", () => {
     // dnd-kit announces the starting column once it has measured the
     // droppables; moving before that can miss the target on a slow run.
     await expect(page.getByRole("status").filter({ hasText: `${name} is over column New` })).toBeAttached();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("status").filter({ hasText: `${name} is over column Contacted` })).toBeAttached();
+    // On a slow run the first ArrowRight can land before dnd-kit is ready.
+    // Press again only while it's still over "New", so it can't overshoot.
+    const status = page.getByRole("status").filter({ hasText: `${name} is over column` });
+    await expect(async () => {
+      if (/over column New/.test((await status.textContent()) ?? "")) await page.keyboard.press("ArrowRight");
+      await expect(page.getByRole("status").filter({ hasText: `${name} is over column Contacted` })).toBeAttached({ timeout: 1500 });
+    }).toPass({ timeout: 8000 });
     await page.keyboard.press("Space");
   }
 
