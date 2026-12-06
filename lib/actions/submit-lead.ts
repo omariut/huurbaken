@@ -2,6 +2,9 @@
 
 import { redirect } from "next/navigation";
 import { getPathname } from "@/i18n/navigation";
+import { approximateCoordinates } from "@/lib/geo";
+import { allowLeadSubmission } from "@/lib/rate-limit";
+import { createAdminClient } from "@/lib/supabase/admin";
 import {
   leadSchema,
   submissionMetaSchema,
@@ -43,8 +46,37 @@ export async function submitLead(values: unknown, meta: unknown): Promise<Submit
     return { ok: false, error: "validation", fieldErrors };
   }
 
-  // A4 replaces this with the Supabase insert + rate limit.
-  console.info("[lead] valid submission", { locale, city: parsed.data.city });
+  if (!(await allowLeadSubmission())) return { ok: false, error: "rateLimited" };
+
+  const lead = parsed.data;
+  const coords = approximateCoordinates(lead.city);
+  // Service-role client: anon has no insert rights (RLS), and this key
+  // never leaves the server. Input is already validated above.
+  const supabase = createAdminClient();
+  const { error } = await supabase.from("leads").insert({
+    locale,
+    owner_name: lead.ownerName,
+    email: lead.email,
+    phone: lead.phone || null,
+    property_type: lead.propertyType,
+    street: lead.street || null,
+    postcode: lead.postcode,
+    city: lead.city,
+    country: lead.country,
+    units: lead.units,
+    rental_status: lead.rentalStatus,
+    monthly_rent: lead.monthlyRent ?? null,
+    timeline: lead.timeline,
+    message: lead.message || null,
+    consent: lead.consent,
+    lat: coords?.lat ?? null,
+    lng: coords?.lng ?? null,
+  });
+
+  if (error) {
+    console.error("[lead] insert failed", error.message);
+    return { ok: false, error: "server" };
+  }
 
   // next/navigation redirect is typed `never`, so TS knows we stop here.
   redirect(getPathname({ href: "/thank-you", locale }));
