@@ -7,3 +7,15 @@ export const propertyTypes = [
   "portfolio",
 ] as const;
 export type PropertyType = (typeof propertyTypes)[number];
+
+export const rentalStatuses = ["fully_rented", "partially_rented", "vacant"] as const;
+export type RentalStatus = (typeof rentalStatuses)[number];
+
+export const timelines = ["asap", "3_months", "6_months", "exploring"] as const;
+export type Timeline = (typeof timelines)[number];
+
+export const countries = ["NL", "DE"] as const;
+export type Country = (typeof countries)[number];
+
+export const leadStatuses = ["new", "contacted", "viewing", "offer", "bought", "lost"] as const;
+export type LeadStatus = (typeof leadStatuses)[number];

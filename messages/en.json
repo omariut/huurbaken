@@ -15,7 +15,9 @@
     "privacyDescription": "How Huurbaken handles your personal data.",
     "imprintTitle": "Imprint",
     "imprintDescription": "Legal company details of Huurbaken.",
-    "thankYouTitle": "Thank you for your request"
+    "thankYouTitle": "Thank you for your request",
+    "getOfferTitle": "Get an offer",
+    "getOfferDescription": "Share your rented property's details in four short steps and receive a no-obligation offer."
   },
   "Header": {
     "skipToContent": "Skip to content",
@@ -333,5 +335,88 @@
   },
   "Common": {
     "photoBy": "Photo: {name} on Unsplash"
+  },
+  "LeadForm": {
+    "eyebrow": "No-obligation offer",
+    "title": "Tell us about your property",
+    "intro": "Four short steps, about two minutes. Your answers are saved automatically on this device until you submit.",
+    "progressLabel": "Progress",
+    "stepOf": "Step {current} of {total}",
+    "steps": {
+      "property": "Property",
+      "location": "Location",
+      "timeline": "Timeline",
+      "contact": "Contact"
+    },
+    "fields": {
+      "propertyType": "What type of property is it?",
+      "units": "Number of residential units",
+      "unitsHint": "For a single-family home or apartment this is 1.",
+      "rentalStatus": "What is the rental situation?",
+      "monthlyRent": "Total gross rent per month (optional)",
+      "monthlyRentHint": "In euros, for all units combined.",
+      "street": "Street and house number (optional)",
+      "postcode": "Postcode",
+      "postcodeHintNL": "For example 1012 AB",
+      "postcodeHintDE": "For example 10115",
+      "city": "City",
+      "country": "Country",
+      "timeline": "When would you like to sell?",
+      "message": "Anything else we should know? (optional)",
+      "messageHint": "For example about maintenance, leases or your situation.",
+      "ownerName": "Your name",
+      "email": "Email address",
+      "phone": "Phone number (optional)",
+      "phoneHint": "So we can call you sooner.",
+      "consent": "I agree that Huurbaken may use my details to contact me about my property, as described in the <link>privacy statement</link>.",
+      "honeypot": "Leave this field empty"
+    },
+    "rentalStatus": {
+      "fully_rented": "Fully rented",
+      "partially_rented": "Partly rented",
+      "vacant": "Vacant"
+    },
+    "timeline": {
+      "asap": "As soon as possible",
+      "3_months": "Within 3 months",
+      "6_months": "Within 6 months",
+      "exploring": "I'm just exploring"
+    },
+    "country": {
+      "NL": "Netherlands",
+      "DE": "Germany"
+    },
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit and get an offer",
+    "submitting": "Sending…",
+    "errorSummary": "Please check the highlighted fields.",
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "This is too long.",
+      "invalidOption": "Please choose an option.",
+      "invalidNumber": "Please enter a valid number.",
+      "min1": "At least 1.",
+      "tooHigh": "That number is too high.",
+      "invalidEmail": "Please enter a valid email address.",
+      "invalidPhone": "Please enter a valid phone number.",
+      "invalidPostcodeNL": "Please enter a Dutch postcode, like 1012 AB.",
+      "invalidPostcodeDE": "Please enter a five-digit German postcode, like 10115.",
+      "consentRequired": "We need your consent to contact you."
+    },
+    "serverErrors": {
+      "validation": "Some details aren't quite right yet. Please check the highlighted fields.",
+      "spam": "Your request couldn't be processed. Please try again in a minute.",
+      "rateLimited": "You've just sent a request. Please try again in a few minutes.",
+      "server": "Something went wrong on our side. Please try again, or email us."
+    },
+    "aside": {
+      "title": "Why Huurbaken",
+      "p1": "Your tenants stay",
+      "p2": "No agent or selling fees",
+      "p3": "Personal contact within 2 working days",
+      "p4": "Completely free of obligation",
+      "privacy": "We never share your details with third parties for marketing."
+    }
   }
 }

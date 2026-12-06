@@ -4,7 +4,6 @@ import { photos } from "@/lib/images";
 import { propertyTypes } from "@/lib/lead-options";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Container } from "../container";
 import { Photo } from "../photo";
 
@@ -35,22 +34,22 @@ export async function Hero() {
           >
             <p className="font-heading text-lg font-semibold text-navy">{t("formTitle")}</p>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <Label htmlFor="hero-postcode">{t("postcodeLabel")}</Label>
+              {/* Inputs nested in their <label>: an implicit association needs no
+                  id, so hidden copies of this page (Activity) can't collide. */}
+              <label className="space-y-1.5">
+                <span className="block text-sm font-medium text-ink">{t("postcodeLabel")}</span>
                 <Input
-                  id="hero-postcode"
                   name="postcode"
                   autoComplete="postal-code"
                   placeholder={t("postcodePlaceholder")}
                   className="h-11 text-base"
                   maxLength={10}
                 />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="hero-type">{t("typeLabel")}</Label>
+              </label>
+              <label className="space-y-1.5">
+                <span className="block text-sm font-medium text-ink">{t("typeLabel")}</span>
                 {/* Native select: no JS needed, best mobile picker. */}
                 <select
-                  id="hero-type"
                   name="type"
                   defaultValue=""
                   className="h-11 w-full rounded-lg border border-input bg-white px-3 text-base text-ink outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -64,7 +63,7 @@ export async function Hero() {
                     </option>
                   ))}
                 </select>
-              </div>
+              </label>
             </div>
             <Button type="submit" variant="cta" size="lg" className="h-12 w-full text-base">
               {t("submit")}

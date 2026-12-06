@@ -15,7 +15,9 @@
     "privacyDescription": "Hoe Huurbaken omgaat met uw persoonsgegevens.",
     "imprintTitle": "Impressum",
     "imprintDescription": "Wettelijke bedrijfsgegevens van Huurbaken.",
-    "thankYouTitle": "Bedankt voor uw aanvraag"
+    "thankYouTitle": "Bedankt voor uw aanvraag",
+    "getOfferTitle": "Vraag een bod aan",
+    "getOfferDescription": "Vul in vier korte stappen de gegevens van uw verhuurde pand in en ontvang een vrijblijvend bod."
   },
   "Header": {
     "skipToContent": "Naar de inhoud",
@@ -333,5 +335,88 @@
   },
   "Common": {
     "photoBy": "Foto: {name} via Unsplash"
+  },
+  "LeadForm": {
+    "eyebrow": "Vrijblijvend bod",
+    "title": "Vertel ons over uw pand",
+    "intro": "Vier korte stappen, ongeveer twee minuten. Uw gegevens worden automatisch op dit apparaat bewaard tot u verstuurt.",
+    "progressLabel": "Voortgang",
+    "stepOf": "Stap {current} van {total}",
+    "steps": {
+      "property": "Het pand",
+      "location": "Locatie",
+      "timeline": "Planning",
+      "contact": "Contact"
+    },
+    "fields": {
+      "propertyType": "Wat voor pand is het?",
+      "units": "Aantal wooneenheden",
+      "unitsHint": "Bij een eengezinswoning of appartement is dit 1.",
+      "rentalStatus": "Wat is de huursituatie?",
+      "monthlyRent": "Totale bruto huur per maand (optioneel)",
+      "monthlyRentHint": "In euro's, voor alle eenheden samen.",
+      "street": "Straat en huisnummer (optioneel)",
+      "postcode": "Postcode",
+      "postcodeHintNL": "Bijvoorbeeld 1012 AB",
+      "postcodeHintDE": "Bijvoorbeeld 10115",
+      "city": "Plaats",
+      "country": "Land",
+      "timeline": "Wanneer zou u willen verkopen?",
+      "message": "Wilt u nog iets kwijt? (optioneel)",
+      "messageHint": "Bijvoorbeeld over onderhoud, huurcontracten of uw situatie.",
+      "ownerName": "Uw naam",
+      "email": "E-mailadres",
+      "phone": "Telefoonnummer (optioneel)",
+      "phoneHint": "Dan kunnen we u sneller bellen.",
+      "consent": "Ik ga akkoord dat Huurbaken mijn gegevens gebruikt om contact met mij op te nemen over mijn pand, zoals beschreven in de <link>privacyverklaring</link>.",
+      "honeypot": "Laat dit veld leeg"
+    },
+    "rentalStatus": {
+      "fully_rented": "Volledig verhuurd",
+      "partially_rented": "Deels verhuurd",
+      "vacant": "Leeg"
+    },
+    "timeline": {
+      "asap": "Zo snel mogelijk",
+      "3_months": "Binnen 3 maanden",
+      "6_months": "Binnen 6 maanden",
+      "exploring": "Ik oriënteer me nog"
+    },
+    "country": {
+      "NL": "Nederland",
+      "DE": "Duitsland"
+    },
+    "back": "Vorige",
+    "next": "Volgende",
+    "submit": "Verstuur en ontvang een bod",
+    "submitting": "Bezig met versturen…",
+    "errorSummary": "Controleer de gemarkeerde velden.",
+    "errors": {
+      "required": "Dit veld is verplicht.",
+      "tooLong": "Dit is te lang.",
+      "invalidOption": "Maak een keuze.",
+      "invalidNumber": "Vul een geldig getal in.",
+      "min1": "Minimaal 1.",
+      "tooHigh": "Dat getal is te hoog.",
+      "invalidEmail": "Vul een geldig e-mailadres in.",
+      "invalidPhone": "Vul een geldig telefoonnummer in.",
+      "invalidPostcodeNL": "Vul een Nederlandse postcode in, zoals 1012 AB.",
+      "invalidPostcodeDE": "Vul een Duitse postcode van vijf cijfers in, zoals 10115.",
+      "consentRequired": "Uw toestemming is nodig om contact met u op te nemen."
+    },
+    "serverErrors": {
+      "validation": "Sommige gegevens kloppen nog niet. Controleer de gemarkeerde velden.",
+      "spam": "Uw aanvraag kon niet worden verwerkt. Probeer het over een minuut opnieuw.",
+      "rateLimited": "U heeft net al een aanvraag verstuurd. Probeer het over een paar minuten opnieuw.",
+      "server": "Er ging iets mis aan onze kant. Probeer het opnieuw, of mail ons."
+    },
+    "aside": {
+      "title": "Waarom via Huurbaken",
+      "p1": "Uw huurders blijven wonen",
+      "p2": "Geen makelaars- of verkoopkosten",
+      "p3": "Binnen 2 werkdagen persoonlijk contact",
+      "p4": "Volledig vrijblijvend",
+      "privacy": "Wij delen uw gegevens nooit met derden voor marketing."
+    }
   }
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CircleCheckIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { ClearLeadDraft } from "@/components/forms/clear-lead-draft";
 import { Container } from "@/components/site/container";
 import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
@@ -23,6 +24,7 @@ export default async function ThankYouPage() {
 
   return (
     <section className="flex flex-1 items-center py-16 sm:py-24">
+      <ClearLeadDraft />
       <Container className="max-w-2xl space-y-8 text-center">
         <CircleCheckIcon aria-hidden="true" className="mx-auto size-14 text-success" />
         <h1 className="text-balance text-4xl">{t("title")}</h1>
