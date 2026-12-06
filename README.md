@@ -5,7 +5,8 @@
 The website has one goal: **property owners leave their details so Huurbaken can contact them.** It's bilingual (Dutch and English), responsive, and comes with a protected admin dashboard where the team manages incoming leads.
 
 - **Live site:** https://huurbaken-omega-nine.vercel.app
-- **Admin:** `/nl/admin` or `/en/admin`
+- **Admin:** https://huurbaken-omega-nine.vercel.app/nl/admin (or `/en/admin`)
+- **Demo admin (live):** `admin@huurbaken.test` / `Hb-T2n1yUfsMVbvHR3eJXXM`. All data is fictional, so feel free to change statuses and add notes.
 
 ---
 
@@ -100,7 +101,7 @@ npx supabase db reset         # applies migrations + seed data
 npm run dev                   # http://localhost:3000
 ```
 
-**Demo admin (local seed only):** `admin@huurbaken.test` / `huurbaken-demo-2026`
+**Demo admin (local seed):** `admin@huurbaken.test` / `huurbaken-demo-2026`
 
 The seed also creates `viewer@huurbaken.test` / `huurbaken-viewer-2026`, a signed-in user **without** admin rights, for testing the "no access" screen. Supabase Studio runs at http://127.0.0.1:54323.
 
