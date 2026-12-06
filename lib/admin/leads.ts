@@ -107,3 +107,14 @@ export async function getDashboardStats() {
     recent: data.slice(0, 6),
   };
 }
+
+export async function getMapLeads() {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("leads")
+    .select("id, owner_name, city, country, status, property_type, lat, lng")
+    .order("created_at", { ascending: false })
+    .limit(1000);
+  if (error) throw new Error(error.message);
+  return data;
+}

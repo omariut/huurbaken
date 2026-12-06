@@ -550,6 +550,15 @@
       "cancelled": "Moving {name} cancelled.",
       "instructions": "Press Space to pick up a card. Use the arrow keys to move it, Space to drop and Escape to cancel.",
       "open": "Open {name}"
+    },
+    "map": {
+      "title": "Map",
+      "intro": "All leads with a known location. Dot color shows the status; click a dot for details.",
+      "count": "{shown} of {total} leads on the map (without a known city: {missing})",
+      "legend": "Legend",
+      "loading": "Loading map…",
+      "open": "Open lead",
+      "label": "Map of leads"
     }
   },
   "Email": {
