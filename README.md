@@ -35,6 +35,7 @@ The website has one goal: **property owners leave their details so Huurbaken can
 - A **4-step lead form**:
   - per-step validation with localized errors
   - autosave to `localStorage`
+  - optional map pin for the exact property location (falls back to the city centre)
   - optional photo upload (up to 5 images)
   - anti-spam: honeypot, minimum fill time, and a per-IP rate limit stored as a salted hash
 - Localized 404 page, `sitemap.xml` and `robots.txt`
@@ -142,7 +143,7 @@ The seed also creates `viewer@huurbaken.test` / `huurbaken-viewer-2026`, a signe
 
 The integration suite needs the local stack (`npx supabase start && npx supabase db reset`). It covers:
 - every public page in both languages, redirects, the language switch, the 404, SEO tags, sitemap and robots, and mobile navigation
-- the lead form: prefill, per-step validation, the postcode-per-country rule, switching language mid-form, jumping back to an incomplete step, submission stored in the database, photo upload
+- the lead form: prefill, per-step validation, free-text postcode, map pin with exact coordinates, switching language mid-form, jumping back to an incomplete step, submission stored in the database, photo upload
 - spam protection: honeypot, minimum fill time, rate limit
 - emails: they're sent to a local mock of the Resend API, then checked for language, sender, HTML escaping and the admin link
 - admin: access control (signed out, non-admin, CSV 403s), dashboard, URL filters, CSV contents, status changes with timeline, notes, pipeline drag with mouse and keyboard, rollback on a failed save, the map, sign-out
