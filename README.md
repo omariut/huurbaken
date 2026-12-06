@@ -10,6 +10,22 @@ The website has one goal: **property owners leave their details so Huurbaken can
 
 ---
 
+## Screenshots
+
+| Home (desktop, Dutch) | Home (mobile, English) |
+|---|---|
+| ![Home page on desktop in Dutch](docs/screenshots/1-home-desktop-nl.jpg) | ![Home page on mobile in English](docs/screenshots/2-home-mobile-en.jpg) |
+
+| Lead form (step 1 of 4) | Admin dashboard |
+|---|---|
+| ![Multi-step lead form](docs/screenshots/3-lead-form-en.jpg) | ![Admin dashboard with stats](docs/screenshots/4-admin-dashboard.jpg) |
+
+| Pipeline (drag and drop) | Lead map |
+|---|---|
+| ![Kanban pipeline of leads](docs/screenshots/5-admin-pipeline.jpg) | ![Map of leads in NL and DE](docs/screenshots/6-admin-map.jpg) |
+
+---
+
 ## Features
 
 **Public site (NL + EN)**
