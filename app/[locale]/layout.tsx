@@ -4,7 +4,6 @@ import { locale as rootLocale } from "next/root-params";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { routing } from "@/i18n/routing";
-import { LanguageSwitch } from "@/components/site/language-switch";
 import "../globals.css";
 
 // Both are variable fonts: one file covers every weight we use
@@ -43,13 +42,7 @@ export default async function LocaleLayout({
       className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>
-          {/* Temporary placement until the site header exists. */}
-          <div className="flex justify-end p-4">
-            <LanguageSwitch />
-          </div>
-          {children}
-        </NextIntlClientProvider>
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>
   );

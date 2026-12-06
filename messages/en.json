@@ -1,11 +1,58 @@
 {
-  "TestPage": {
-    "title": "Welcome to Huurbaken",
-    "otherPage": "Go to test page 2"
+  "Metadata": {
+    "styleguideTitle": "Style guide"
   },
-  "TestPage2": {
-    "title": "Test page 2",
-    "back": "Back to the home page"
+  "TestPage": {
+    "title": "Welcome to Huurbaken"
+  },
+  "Header": {
+    "skipToContent": "Skip to content",
+    "homeLabel": "Huurbaken, go to the home page",
+    "primaryNav": "Main menu",
+    "openMenu": "Open menu",
+    "menuTitle": "Menu",
+    "closeMenu": "Close menu",
+    "cta": "Get an offer"
+  },
+  "Nav": {
+    "howItWorks": "How it works",
+    "whatWeBuy": "What we buy",
+    "about": "About us",
+    "faq": "FAQ",
+    "privacy": "Privacy",
+    "imprint": "Imprint"
+  },
+  "Footer": {
+    "tagline": "A guiding light for landlords ready to sell their home or building.",
+    "exploreHeading": "Explore",
+    "legalHeading": "Legal",
+    "contactHeading": "Contact",
+    "addressStreet": "Musterstraße 1",
+    "addressCity": "10115 Berlin, Germany",
+    "email": "info@huurbaken.example",
+    "phone": "+49 30 0000 0000",
+    "copyright": "© 2026 Huurbaken",
+    "fictional": "Fictional company for a test assignment. All data is test data."
+  },
+  "Styleguide": {
+    "title": "Style guide",
+    "intro": "Temporary page showing the brand building blocks. Not indexed.",
+    "colors": "Colors",
+    "typography": "Typography",
+    "buttons": "Buttons",
+    "logo": "Logo",
+    "sampleHeading": "Sell your rented home with peace of mind",
+    "sampleBody": "We buy rented homes and buildings directly from their owners. Your tenants stay put, and you receive a clear offer within days.",
+    "sampleStrong": "No agent fees, no surprises.",
+    "buttonDefault": "Default",
+    "buttonCta": "Get an offer",
+    "buttonOutline": "Outline",
+    "buttonSecondary": "Secondary",
+    "buttonGhost": "Ghost",
+    "buttonLink": "Link",
+    "logoDefault": "For light backgrounds",
+    "logoLight": "For dark backgrounds",
+    "logoIcon": "Icon only"
   },
   "LanguageSwitch": {
     "label": "Choose language"

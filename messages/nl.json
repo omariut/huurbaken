@@ -1,11 +1,58 @@
 {
-  "TestPage": {
-    "title": "Welkom bij Huurbaken",
-    "otherPage": "Naar testpagina 2"
+  "Metadata": {
+    "styleguideTitle": "Stijlgids"
   },
-  "TestPage2": {
-    "title": "Testpagina 2",
-    "back": "Terug naar de startpagina"
+  "TestPage": {
+    "title": "Welkom bij Huurbaken"
+  },
+  "Header": {
+    "skipToContent": "Naar de inhoud",
+    "homeLabel": "Huurbaken, naar de startpagina",
+    "primaryNav": "Hoofdmenu",
+    "openMenu": "Menu openen",
+    "menuTitle": "Menu",
+    "closeMenu": "Menu sluiten",
+    "cta": "Vraag een bod aan"
+  },
+  "Nav": {
+    "howItWorks": "Hoe het werkt",
+    "whatWeBuy": "Wat we kopen",
+    "about": "Over ons",
+    "faq": "Veelgestelde vragen",
+    "privacy": "Privacy",
+    "imprint": "Impressum"
+  },
+  "Footer": {
+    "tagline": "Een baken voor verhuurders die hun woning of pand willen verkopen.",
+    "exploreHeading": "Ontdekken",
+    "legalHeading": "Juridisch",
+    "contactHeading": "Contact",
+    "addressStreet": "Musterstraße 1",
+    "addressCity": "10115 Berlijn, Duitsland",
+    "email": "info@huurbaken.example",
+    "phone": "+49 30 0000 0000",
+    "copyright": "© 2026 Huurbaken",
+    "fictional": "Fictief bedrijf voor een testopdracht. Alle gegevens zijn testdata."
+  },
+  "Styleguide": {
+    "title": "Stijlgids",
+    "intro": "Tijdelijke pagina met de bouwstenen van het merk. Wordt niet geïndexeerd.",
+    "colors": "Kleuren",
+    "typography": "Typografie",
+    "buttons": "Knoppen",
+    "logo": "Logo",
+    "sampleHeading": "Verkoop uw verhuurde woning met rust",
+    "sampleBody": "Wij kopen verhuurde woningen en panden rechtstreeks van de eigenaar. Uw huurders blijven gewoon wonen en u krijgt binnen enkele dagen een helder bod.",
+    "sampleStrong": "Geen makelaarskosten, geen verrassingen.",
+    "buttonDefault": "Standaard",
+    "buttonCta": "Vraag een bod aan",
+    "buttonOutline": "Omlijnd",
+    "buttonSecondary": "Secundair",
+    "buttonGhost": "Subtiel",
+    "buttonLink": "Link",
+    "logoDefault": "Voor lichte achtergronden",
+    "logoLight": "Voor donkere achtergronden",
+    "logoIcon": "Alleen icoon"
   },
   "LanguageSwitch": {
     "label": "Taal kiezen"
