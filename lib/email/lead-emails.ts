@@ -5,6 +5,7 @@ import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/metadata";
 import type { LeadData } from "@/lib/validation/lead";
 import { button, detailsTable, emailLayout, escapeHtml } from "./layout";
+import { senderFrom } from "./sender";
 
 type Locale = "nl" | "en";
 
@@ -70,7 +71,7 @@ export async function sendLeadEmails(lead: LeadData, leadId: string, locale: Loc
     return;
   }
   const resend = new Resend(apiKey);
-  const from = process.env.EMAIL_FROM ?? "Huurbaken <onboarding@resend.dev>";
+  const from = senderFrom(process.env.EMAIL_FROM);
   const team = process.env.LEAD_ALERT_EMAIL;
 
   const [owner, alert] = await Promise.all([ownerConfirmation(lead, locale), teamAlert(lead, leadId)]);
