@@ -4,7 +4,7 @@
 
 The website has one goal: **property owners leave their details so Huurbaken can contact them.** It's bilingual (Dutch and English), responsive, and comes with a protected admin dashboard where the team manages incoming leads.
 
-- **Live site:** _add your Vercel URL here after deploying (see [Deploy](#deploy))_
+- **Live site:** https://huurbaken-omega-nine.vercel.app
 - **Admin:** `/nl/admin` or `/en/admin`
 
 ---
@@ -37,7 +37,7 @@ The website has one goal: **property owners leave their details so Huurbaken can
 - Sent after the response, so the visitor never waits on the email provider
 
 **Quality**
-- Mobile Lighthouse on the main pages: Performance 92–96, Accessibility 100, Best Practices 100, SEO 100
+- Mobile Lighthouse on the live site: Performance 94–100, Accessibility 100, Best Practices 100, SEO 100
 - No horizontal overflow at 375px, checked by device emulation
 
 ---
