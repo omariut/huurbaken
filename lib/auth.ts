@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 
 export type AdminSession =
@@ -11,7 +12,9 @@ export type AdminSession =
  * server action. RLS enforces the same rule in the database, so this is
  * the first of two locks (defense in depth).
  */
-export async function getAdminSession(): Promise<AdminSession> {
+// cache(): one check per request, shared by the layout gate, every page's
+// data functions and server actions.
+export const getAdminSession = cache(async function getAdminSession(): Promise<AdminSession> {
   const supabase = await createClient();
   // getClaims verifies the JWT signature; never trust an unverified cookie.
   const { data } = await supabase.auth.getClaims();
@@ -28,4 +31,14 @@ export async function getAdminSession(): Promise<AdminSession> {
     .maybeSingle();
 
   return adminRow ? { status: "admin", userId: claims.sub, email } : { status: "forbidden", email };
+});
+
+/**
+ * Next renders a page in parallel with its layouts, so the layout's gate
+ * does not stop a page's data fetching from starting. Data functions call
+ * this first and skip the query for non-admins (RLS would block it anyway;
+ * this avoids the wasted, error-logging round trip).
+ */
+export async function isAdmin() {
+  return (await getAdminSession()).status === "admin";
 }

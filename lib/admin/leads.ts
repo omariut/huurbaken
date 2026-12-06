@@ -1,5 +1,6 @@
 import "server-only";
 import { leadStatuses, type LeadStatus } from "@/lib/lead-options";
+import { isAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/database.types";
 import type { LeadFilters } from "./lead-filters";
@@ -32,6 +33,7 @@ function applyFilters<T extends { or: (f: string) => T; eq: (c: string, v: strin
 }
 
 export async function listLeads(f: LeadFilters) {
+  if (!(await isAdmin())) return { leads: [], total: 0 };
   const supabase = await createClient();
   const from = (f.page - 1) * PAGE_SIZE;
   const query = supabase
@@ -48,6 +50,7 @@ export async function listLeads(f: LeadFilters) {
 
 /** Same filters as the table, unpaginated (capped), for CSV export. */
 export async function leadsForExport(f: LeadFilters) {
+  if (!(await isAdmin())) return [];
   const supabase = await createClient();
   const { data, error } = await applyFilters(supabase.from("leads").select("*"), f)
     .order("created_at", { ascending: f.sort === "oldest" })
@@ -57,6 +60,7 @@ export async function leadsForExport(f: LeadFilters) {
 }
 
 export async function getLeadDetail(id: string) {
+  if (!(await isAdmin())) return { lead: null, notes: [], events: [] };
   const supabase = await createClient();
   const [lead, notes, events] = await Promise.all([
     supabase.from("leads").select("*").eq("id", id).maybeSingle(),
@@ -68,6 +72,7 @@ export async function getLeadDetail(id: string) {
 }
 
 export async function getPipelineLeads() {
+  if (!(await isAdmin())) return [];
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("leads")
@@ -78,7 +83,13 @@ export async function getPipelineLeads() {
   return data;
 }
 
+function emptyStats() {
+  const perStatus = Object.fromEntries(leadStatuses.map((s) => [s, 0])) as Record<LeadStatus, number>;
+  return { total: 0, newThisWeek: 0, perStatus, conversion: 0, open: 0, recent: [] };
+}
+
 export async function getDashboardStats() {
+  if (!(await isAdmin())) return emptyStats();
   const supabase = await createClient();
   // Small dataset: one narrow query and aggregate in JS. At scale this
   // would become SQL views / RPCs with GROUP BY.
@@ -109,6 +120,7 @@ export async function getDashboardStats() {
 }
 
 export async function getMapLeads() {
+  if (!(await isAdmin())) return [];
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("leads")
@@ -124,6 +136,7 @@ export async function getMapLeads() {
  * storage policy lets only admins create these (user client, RLS applies).
  */
 export async function getLeadPhotoUrls(leadId: string) {
+  if (!(await isAdmin())) return [];
   const supabase = await createClient();
   const { data: rows } = await supabase
     .from("lead_photos")

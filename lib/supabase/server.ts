@@ -1,4 +1,5 @@
 import "server-only";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import type { Database } from "./database.types";
@@ -9,6 +10,10 @@ import type { Database } from "./database.types";
  */
 export async function createClient() {
   const cookieStore = await cookies();
+  // Supabase reads the clock (JWT expiry) and talks to the network. io()
+  // tells Next this is request-time work, so it isn't attempted during
+  // (runtime) prerendering, where reading the current time is an error.
+  await io();
 
   return createServerClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
