@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { signOut } from "@/lib/actions/auth";
 import { LanguageSwitch } from "@/components/site/language-switch";
 import { LogoIcon } from "@/components/site/logo";
+import { Toaster } from "@/components/ui/sonner";
 import { AdminMobileNav } from "./admin-mobile-nav";
 import { AdminNav } from "./admin-nav";
 
@@ -62,6 +63,7 @@ export async function AdminShell({ email, children }: { email: string; children:
       <main id="main" className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
         {children}
       </main>
+      <Toaster position="bottom-right" richColors />
     </div>
   );
 }

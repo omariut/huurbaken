@@ -17,6 +17,9 @@ export default getRequestConfig(async ({ locale }) => {
 
   return {
     locale,
+    // Fixed zone so server and browser format dates identically (the
+    // business operates in NL/DE; avoids hydration mismatches).
+    timeZone: "Europe/Amsterdam",
     messages: (await import(`../messages/${locale}.json`)).default,
   };
 });
