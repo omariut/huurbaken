@@ -9,6 +9,10 @@ import { MAX_PHOTOS, PENDING_PHOTO_PATH } from "@/lib/lead-photos";
 const NL_POSTCODE = /^[1-9]\d{3}\s?[a-zA-Z]{2}$/;
 const DE_POSTCODE = /^\d{5}$/;
 
+// Inputs the postcode rule depends on; see `when` below.
+const postcodeInputs = z.object({ postcode: z.string().trim().min(1), country: z.enum(countries) });
+const postcodeReady = (payload: { value: unknown }) => postcodeInputs.safeParse(payload.value).success;
+
 const requiredText = (max: number) =>
   z.string().trim().min(1, "required").max(max, "tooLong");
 const optionalText = (max: number) => z.string().trim().max(max, "tooLong");
@@ -50,17 +54,19 @@ export const leadSchema = z
     consent: z.boolean().refine((v) => v, "consentRequired"),
   })
   // Cross-field rule: the postcode format depends on the country.
-  // Zod 4 runs this even while other fields still have errors.
-  .superRefine((v, ctx) => {
-    if (!v.postcode) return;
-    const ok = v.country === "DE" ? DE_POSTCODE.test(v.postcode) : NL_POSTCODE.test(v.postcode);
-    if (!ok) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["postcode"],
-        message: v.country === "DE" ? "invalidPostcodeDE" : "invalidPostcodeNL",
-      });
-    }
+  // By default Zod 4 skips object-level refinements once any field has an
+  // aborting issue (e.g. an empty enum on a later form step), which hid
+  // this error until the final submit. `when` runs it as soon as the two
+  // fields it needs are valid, regardless of the rest of the form.
+  .refine((v) => v.country !== "NL" || NL_POSTCODE.test(v.postcode), {
+    path: ["postcode"],
+    message: "invalidPostcodeNL",
+    when: postcodeReady,
+  })
+  .refine((v) => v.country !== "DE" || DE_POSTCODE.test(v.postcode), {
+    path: ["postcode"],
+    message: "invalidPostcodeDE",
+    when: postcodeReady,
   })
   .transform((v) => ({
     ...v,
