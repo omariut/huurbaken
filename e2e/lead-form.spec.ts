@@ -26,9 +26,9 @@ test("hero lead start prefills the form", async ({ page }) => {
   await expect(page.getByRole("radio", { name: /^Apartment Individual/ })).toBeChecked();
   await page.getByRole("radio", { name: "Fully rented" }).check();
   await page.getByRole("button", { name: "Next" }).click();
-  // A five-digit postcode switches the country to Germany.
+  // The postcode is prefilled, but the country is never switched for the visitor.
   await expect(page.getByLabel("Postcode", { exact: true })).toHaveValue("10115");
-  await expect(page.getByRole("radio", { name: "Germany" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Netherlands" })).toBeChecked();
 });
 
 test("shows localized errors and stays on the step", async ({ page }) => {

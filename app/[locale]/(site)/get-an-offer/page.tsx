@@ -29,11 +29,8 @@ async function LeadFormWithParams({ searchParams }: { searchParams: SearchParams
   const initialValues: Partial<LeadFormInput> = {};
 
   const postcode = first(params.postcode)?.trim().slice(0, 20);
-  if (postcode) {
-    initialValues.postcode = postcode;
-    // A five-digit postcode can only be German; default stays NL.
-    if (/^\d{5}$/.test(postcode)) initialValues.country = "DE";
-  }
+  // Prefill the postcode only; the country stays the visitor's own choice.
+  if (postcode) initialValues.postcode = postcode;
   const type = first(params.type);
   if (type && (propertyTypes as readonly string[]).includes(type)) {
     initialValues.propertyType = type as PropertyType;
