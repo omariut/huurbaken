@@ -113,3 +113,19 @@ insert into public.lead_notes (lead_id, author_id, body, created_at) values
 ('9c3eb2d5-91e1-4a96-b6f7-2255c01f36bf', '11111111-1111-4111-8111-111111111111', 'Eigenaar heeft bedenktijd gevraagd tot eind van de maand.', now() - interval '4.01 days'),
 ('9c3eb2d5-91e1-4a96-b6f7-2255c01f36bf', '11111111-1111-4111-8111-111111111111', 'Eigenaar heeft bedenktijd gevraagd tot eind van de maand.', now() - interval '5.80 days'),
 ('70c2903f-7a8d-43aa-b82a-65e048ca7651', '11111111-1111-4111-8111-111111111111', 'Bezichtiging gepland, huurders zijn geïnformeerd.', now() - interval '3.69 days');
+
+-- Local only: a signed-in user WITHOUT admin rights, to test the "no access"
+-- screen. viewer@huurbaken.test / huurbaken-viewer-2026
+insert into auth.users (
+  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+  confirmation_token, email_change, email_change_token_new, recovery_token
+) values (
+  '00000000-0000-0000-0000-000000000000', '22222222-2222-4222-8222-222222222222', 'authenticated', 'authenticated',
+  'viewer@huurbaken.test', extensions.crypt('huurbaken-viewer-2026', extensions.gen_salt('bf')), now(),
+  '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', ''
+) on conflict do nothing;
+insert into auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
+values (gen_random_uuid(), '22222222-2222-4222-8222-222222222222', '22222222-2222-4222-8222-222222222222',
+  jsonb_build_object('sub', '22222222-2222-4222-8222-222222222222', 'email', 'viewer@huurbaken.test', 'email_verified', true),
+  'email', now(), now(), now()) on conflict do nothing;

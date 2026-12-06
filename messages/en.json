@@ -418,5 +418,37 @@
       "p4": "Completely free of obligation",
       "privacy": "We never share your details with third parties for marketing."
     }
+  },
+  "Admin": {
+    "metaTitle": "Admin",
+    "brand": "Huurbaken Admin",
+    "login": {
+      "title": "Admin sign in",
+      "intro": "For the Huurbaken team only.",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "invalid": "Email or password is incorrect.",
+      "error": "Sign-in isn't working right now. Please try again later.",
+      "backToSite": "Back to the website"
+    },
+    "noAccess": {
+      "title": "No access",
+      "body": "You're signed in as {email}, but this account doesn't have admin rights. Ask an admin to add you."
+    },
+    "nav": {
+      "label": "Admin menu",
+      "dashboard": "Dashboard",
+      "leads": "Leads",
+      "pipeline": "Pipeline",
+      "map": "Map",
+      "openMenu": "Open admin menu",
+      "closeMenu": "Close menu",
+      "viewSite": "View website"
+    },
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as",
+    "loading": "Loading…"
   }
 }

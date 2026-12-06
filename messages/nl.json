@@ -418,5 +418,37 @@
       "p4": "Volledig vrijblijvend",
       "privacy": "Wij delen uw gegevens nooit met derden voor marketing."
     }
+  },
+  "Admin": {
+    "metaTitle": "Beheer",
+    "brand": "Huurbaken Beheer",
+    "login": {
+      "title": "Inloggen voor beheerders",
+      "intro": "Alleen voor het Huurbaken-team.",
+      "email": "E-mailadres",
+      "password": "Wachtwoord",
+      "submit": "Inloggen",
+      "submitting": "Bezig met inloggen…",
+      "invalid": "E-mailadres of wachtwoord klopt niet.",
+      "error": "Inloggen lukt nu niet. Probeer het later opnieuw.",
+      "backToSite": "Terug naar de website"
+    },
+    "noAccess": {
+      "title": "Geen toegang",
+      "body": "U bent ingelogd als {email}, maar dit account heeft geen beheerrechten. Vraag een beheerder om u toe te voegen."
+    },
+    "nav": {
+      "label": "Beheermenu",
+      "dashboard": "Dashboard",
+      "leads": "Leads",
+      "pipeline": "Pijplijn",
+      "map": "Kaart",
+      "openMenu": "Beheermenu openen",
+      "closeMenu": "Menu sluiten",
+      "viewSite": "Website bekijken"
+    },
+    "signOut": "Uitloggen",
+    "signedInAs": "Ingelogd als",
+    "loading": "Laden…"
   }
 }
